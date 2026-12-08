@@ -19,11 +19,6 @@
           <p>Latihan &amp; Ujian Kanji / Hyoki (Bab 13–24)</p>
         </div>
       </div>
-
-      <div class="nav-actions">
-        <button class="btn tab-btn active" id="navQuizBtn" data-tab="quiz">Kuis &amp; Latihan</button>
-        <button class="btn tab-btn" id="navAdminBtn" data-tab="admin">Dashboard Guru</button>
-      </div>
     </div>
   </header>
 
@@ -41,7 +36,7 @@
           </div>
           <div class="mode-card" data-mode="exam">
             <h3>Mode Ujian / Kuis</h3>
-            <p>Isi Nama &amp; Kelas, dikerjakan berurutan dengan timer, nilai tersimpan ke dashboard guru.</p>
+            <p>Isi Nama &amp; Kelas, dikerjakan berurutan dengan timer, dan lihat rekap skor akhir.</p>
           </div>
         </div>
 
@@ -124,86 +119,7 @@
         </div>
       </div>
     </section>
-
-    <!-- TAB: ADMIN DASHBOARD -->
-    <section id="tabAdmin" class="hidden">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <div>
-            <h2 style="margin:0;">Dashboard Guru</h2>
-            <p style="margin:2px 0 0; font-size:13px; color:var(--muted);" id="adminStorageHint">
-              Data tersimpan di database SQLite server.
-            </p>
-          </div>
-          <div class="method-switch" style="margin:0;">
-            <button class="active" id="adminSubResultsBtn" data-sub="results">Rekap Nilai Siswa</button>
-            <button id="adminSubKeysBtn" data-sub="keys">Review &amp; Edit Kunci Jawaban</button>
-          </div>
-        </div>
-
-        <!-- Subtab: Results -->
-        <div id="adminResultsPane">
-          <div class="stat-grid" id="adminStats"></div>
-
-          <div class="form-row" style="align-items:end;">
-            <div class="field">
-              <label for="adminFilterChapter">Filter Bab</label>
-              <select id="adminFilterChapter" class="input">
-                <option value="all_filter">Semua Rekapan</option>
-                <option value="all">Ujian Semua Bab (13-24)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="adminSearchInput">Cari Nama / Kelas</label>
-              <input id="adminSearchInput" class="input" type="text" placeholder="Ketik nama atau kelas..." />
-            </div>
-            <div class="field" style="display:flex; gap:8px;">
-              <button class="btn" id="adminRefreshBtn">Refresh</button>
-              <a class="btn btn-primary" id="adminExportCsvBtn" href="/api/submissions/export.csv">Export CSV</a>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Waktu</th>
-                  <th>Nama</th>
-                  <th>Kelas</th>
-                  <th>Bab</th>
-                  <th>Skor</th>
-                  <th>Nilai</th>
-                  <th>Durasi</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="adminSubmissionsBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Subtab: Answer Keys -->
-        <div id="adminKeysPane" class="hidden">
-          <div class="field" style="max-width:280px; margin-bottom:14px;">
-            <label for="adminKeyChapterSelect">Pilih Bab</label>
-            <select id="adminKeyChapterSelect" class="input"></select>
-          </div>
-          <div id="adminKeysList"></div>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <!-- Detail Modal -->
-  <div id="detailModal" class="modal-backdrop hidden">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;" id="modalTitle">Detail Jawaban</h3>
-        <button class="btn btn-sm" id="closeModalBtn">Tutup</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
-  </div>
 
   <script src="romaji.js"></script>
   <script src="app.js"></script>

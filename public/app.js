@@ -57,7 +57,6 @@
       } catch {
         // Static hosting fallback (e.g. GitHub Pages)
         USE_LOCAL_STORAGE = true;
-        $('adminStorageHint').textContent = 'Mode Statis (GitHub Pages): nilai tersimpan di localStorage browser ini.';
         const override = localStorage.getItem(OFFLINE_QUIZ_OVERRIDE_KEY);
         if (override) {
           quizData = JSON.parse(override);
@@ -68,7 +67,6 @@
       }
     }
     renderChapterGrid();
-    populateAdminSelects();
   }
 
   // Brand Home button with confirmation warning
@@ -80,32 +78,12 @@
     if (!confirm(msg)) return;
 
     clearInterval(state.timerInterval);
-    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-    $('navQuizBtn').classList.add('active');
-    $('tabQuiz').classList.remove('hidden');
-    $('tabAdmin').classList.add('hidden');
     $('runnerView').classList.add('hidden');
     $('resultView').classList.add('hidden');
     $('setupView').classList.remove('hidden');
   });
 
-  // Navigation Tabs
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const tab = btn.dataset.tab;
-      $('tabQuiz').classList.toggle('hidden', tab !== 'quiz');
-      $('tabAdmin').classList.toggle('hidden', tab !== 'admin');
-      if (tab === 'admin') {
-        loadAdminSubmissions();
-      }
-    });
-  });
-
-  if (USE_LOCAL_STORAGE) {
-    $('adminStorageHint').textContent = 'Mode Offline: nilai tersimpan di localStorage browser ini.';
-  } else if ('serviceWorker' in navigator) {
+  if (!USE_LOCAL_STORAGE && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
@@ -1145,193 +1123,6 @@
     $('resultView').classList.add('hidden');
     $('setupView').classList.remove('hidden');
   });
-
-  // ADMIN DASHBOARD
-  function populateAdminSelects() {
-    const filterSel = $('adminFilterChapter');
-    const keySel = $('adminKeyChapterSelect');
-    filterSel.innerHTML = `
-      <option value="all_filter">Semua Rekapan</option>
-      <option value="all">Semua Bab (13–24)</option>
-      ${quizData.chapters.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`).join('')}
-    `;
-    keySel.innerHTML = quizData.chapters.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)} (${escapeHtml(c.jpTitle)})</option>`).join('');
-    renderAdminKeys();
-  }
-
-  $('adminSubResultsBtn').addEventListener('click', () => {
-    $('adminSubResultsBtn').classList.add('active');
-    $('adminSubKeysBtn').classList.remove('active');
-    $('adminResultsPane').classList.remove('hidden');
-    $('adminKeysPane').classList.add('hidden');
-  });
-
-  $('adminSubKeysBtn').addEventListener('click', () => {
-    $('adminSubKeysBtn').classList.add('active');
-    $('adminSubResultsBtn').classList.remove('active');
-    $('adminKeysPane').classList.remove('hidden');
-    $('adminResultsPane').classList.add('hidden');
-  });
-
-  async function loadAdminSubmissions() {
-    const chapter = $('adminFilterChapter').value;
-    const search = $('adminSearchInput').value.trim().toLowerCase();
-    let rows = [];
-
-    if (USE_LOCAL_STORAGE) {
-      rows = JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || '[]');
-      if (chapter !== 'all_filter') {
-        rows = rows.filter((r) => r.chapter_scope === chapter);
-      }
-      if (search) {
-        rows = rows.filter((r) =>
-          r.student_name.toLowerCase().includes(search) || r.student_class.toLowerCase().includes(search)
-        );
-      }
-    } else {
-      const qs = new URLSearchParams({ chapter, search });
-      const res = await fetch(`/api/submissions?${qs.toString()}`);
-      const data = await res.json();
-      rows = data.submissions || [];
-    }
-
-    const total = rows.length;
-    const avg = total ? (rows.reduce((s, r) => s + Number(r.percentage), 0) / total).toFixed(1) : '0';
-    const best = total ? Math.max(...rows.map((r) => Number(r.percentage))).toFixed(1) : '0';
-
-    $('adminStats').innerHTML = `
-      <div class="stat-box"><div class="stat-val">${total}</div><div class="stat-lbl">Total Ujian</div></div>
-      <div class="stat-box"><div class="stat-val">${avg}%</div><div class="stat-lbl">Rata-rata Nilai</div></div>
-      <div class="stat-box"><div class="stat-val">${best}%</div><div class="stat-lbl">Nilai Tertinggi</div></div>
-    `;
-
-    const tbody = $('adminSubmissionsBody');
-    if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted);">Belum ada data ujian.</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = rows.map((r) => `
-      <tr>
-        <td>${escapeHtml(r.created_at)}</td>
-        <td><strong>${escapeHtml(r.student_name)}</strong></td>
-        <td>${escapeHtml(r.student_class)}</td>
-        <td>${escapeHtml(r.chapter_scope === 'all' ? 'Semua Bab' : 'Bab ' + r.chapter_scope)}</td>
-        <td>${r.score} / ${r.max_score}</td>
-        <td><strong>${r.percentage}%</strong></td>
-        <td>${formatDuration(r.duration_seconds || 0)}</td>
-        <td>
-          <button class="btn btn-sm" data-view="${r.id}">Detail</button>
-          <button class="btn btn-sm btn-danger" data-del="${r.id}">Hapus</button>
-        </td>
-      </tr>
-    `).join('');
-
-    tbody.querySelectorAll('[data-view]').forEach((b) => {
-      b.addEventListener('click', () => openSubmissionDetail(Number(b.dataset.view)));
-    });
-    tbody.querySelectorAll('[data-del]').forEach((b) => {
-      b.addEventListener('click', () => deleteSubmission(Number(b.dataset.del)));
-    });
-  }
-
-  async function openSubmissionDetail(id) {
-    let detail = null;
-    if (USE_LOCAL_STORAGE) {
-      const rows = JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || '[]');
-      detail = rows.find((r) => r.id === id);
-    } else {
-      const res = await fetch(`/api/submissions/${id}`);
-      detail = await res.json();
-    }
-    if (!detail) return;
-
-    $('modalTitle').textContent = `${detail.student_name} (${detail.student_class}) — ${detail.percentage}%`;
-    $('modalBody').innerHTML = (detail.answers || []).map((a, idx) => `
-      <div class="feedback ${a.isCorrect ? 'correct' : 'wrong'}" style="margin-bottom:8px;">
-        <div><strong>#${idx + 1} (${escapeHtml(a.chapterId)})</strong> <span class="jp">${escapeHtml(a.prompt)}</span></div>
-        <div>Jawaban: <strong class="jp">${escapeHtml(a.userAnswer || '(kosong)')}</strong> · Kunci: <strong class="jp">${escapeHtml(a.correctAnswer)}</strong></div>
-        ${a.drawingDataUrl ? `<img class="drawing-preview" src="${a.drawingDataUrl}" alt="Tulisan tangan" />` : ''}
-      </div>
-    `).join('');
-    $('detailModal').classList.remove('hidden');
-  }
-
-  async function deleteSubmission(id) {
-    if (!confirm('Hapus data ujian ini?')) return;
-    if (USE_LOCAL_STORAGE) {
-      const rows = JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || '[]').filter((r) => r.id !== id);
-      localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify(rows));
-    } else {
-      await fetch(`/api/submissions/${id}`, { method: 'DELETE' });
-    }
-    loadAdminSubmissions();
-  }
-
-  $('closeModalBtn').addEventListener('click', () => $('detailModal').classList.add('hidden'));
-  $('adminRefreshBtn').addEventListener('click', loadAdminSubmissions);
-  $('adminFilterChapter').addEventListener('change', loadAdminSubmissions);
-  $('adminSearchInput').addEventListener('input', loadAdminSubmissions);
-
-  // Admin Key Editor
-  function renderAdminKeys() {
-    const chId = $('adminKeyChapterSelect').value;
-    const ch = quizData.chapters.find((c) => c.id === chId);
-    if (!ch) return;
-
-    $('adminKeysList').innerHTML = ch.questions.map((q, idx) => `
-      <div class="card" style="box-shadow:none; margin-bottom:10px; padding:14px;">
-        <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">#${idx + 1} · ${escapeHtml(q.section)} · ${escapeHtml(q.type)}</div>
-        <div class="jp" style="font-size:16px; margin-bottom:10px;">${escapeHtml(q.promptBefore)}<strong>[${escapeHtml(q.target || '___')}]</strong>${escapeHtml(q.promptAfter)}</div>
-        <div class="form-row" style="margin-bottom:0;">
-          <div class="field">
-            <label>Kunci Jawaban Utama</label>
-            <input class="input jp" data-q-ans="${escapeHtml(q.id)}" value="${escapeHtml(q.answer)}" />
-          </div>
-          <div class="field">
-            <label>Arti (Bahasa Indonesia)</label>
-            <input class="input" data-q-mean="${escapeHtml(q.id)}" value="${escapeHtml(q.meaning)}" />
-          </div>
-          <div class="field" style="display:flex; align-items:end;">
-            <button type="button" class="btn btn-primary btn-sm" data-save-q="${escapeHtml(q.id)}">Simpan Perubahan</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-
-    $('adminKeysList').querySelectorAll('[data-save-q]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const qId = btn.dataset.saveQ;
-        const ans = $('adminKeysList').querySelector(`[data-q-ans="${qId}"]`).value.trim();
-        const mean = $('adminKeysList').querySelector(`[data-q-mean="${qId}"]`).value.trim();
-        const qObj = ch.questions.find((x) => x.id === qId);
-        if (!qObj) return;
-        qObj.answer = ans;
-        qObj.meaning = mean;
-        if (Array.isArray(qObj.acceptAnswers) && !qObj.acceptAnswers.includes(ans)) {
-          qObj.acceptAnswers.unshift(ans);
-        }
-
-        if (USE_LOCAL_STORAGE) {
-          localStorage.setItem(OFFLINE_QUIZ_OVERRIDE_KEY, JSON.stringify(quizData));
-        } else {
-          await fetch(`/api/questions/${encodeURIComponent(qId)}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              answer: ans,
-              acceptAnswers: qObj.acceptAnswers,
-              meaning: mean
-            })
-          });
-        }
-        btn.textContent = '✓ Tersimpan';
-        setTimeout(() => { btn.textContent = 'Simpan Perubahan'; }, 1500);
-      });
-    });
-  }
-
-  $('adminKeyChapterSelect').addEventListener('change', renderAdminKeys);
 
   loadQuizzes();
 })();
