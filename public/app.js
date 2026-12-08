@@ -410,7 +410,9 @@
             $('nextQBtn').click();
           }
         });
-        setTimeout(() => input.focus(), 30);
+        if (window.innerWidth > 768 && !('ontouchstart' in window)) {
+          setTimeout(() => input.focus(), 30);
+        }
       }
       return;
     }
