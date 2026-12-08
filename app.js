@@ -1197,9 +1197,10 @@
           <div class="jp" style="font-size:19px; line-height:2.05; margin-bottom:6px;">
             ${bHtml}${tHtml}${aHtml}
           </div>
-          <div style="font-size:14px;">
-            Jawaban: <strong class="jp" style="color:var(--primary);">${ansHtml}</strong>
-            · Arti / Penjelasan: <em>${escapeHtml(q.meaning)}</em>
+          <div style="font-size:14px; line-height:1.6;">
+            <strong>Jawaban:</strong> <strong class="jp" style="color:var(--primary);">${ansHtml}</strong><br />
+            <strong>Arti Jawaban:</strong> ${escapeHtml(q.meaning)}<br />
+            ${q.sentenceMeaning ? `<strong>Arti Kalimat:</strong> <em>${escapeHtml(q.sentenceMeaning)}</em>` : ''}
           </div>
         </div>
       `;
