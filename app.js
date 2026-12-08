@@ -424,23 +424,25 @@
 
       const bankHtml = (q.wordBank || []).map((word) => {
         const usedCls = usedWords.has(word) ? 'used' : '';
-        return `<button type="button" class="word-chip jp ${usedCls}" draggable="true" data-word="${escapeHtml(word)}">${escapeHtml(word)}</button>`;
+        const wordHtml = window.renderFullFurigana(word, state.showFurigana);
+        return `<button type="button" class="word-chip jp ${usedCls}" draggable="true" data-word="${escapeHtml(word)}">${wordHtml}</button>`;
       }).join('');
 
       const rowsHtml = q.items.map((item, idx) => {
         const itemRec = getAnswerRecord(item.id);
         const bHtml = window.renderWithFurigana(item.promptBefore, state.showFurigana);
         const aHtml = window.renderWithFurigana(item.promptAfter, state.showFurigana);
-        const filled = itemRec.value ? escapeHtml(itemRec.value) : '　　　';
+        const filled = itemRec.value ? window.renderFullFurigana(itemRec.value, state.showFurigana) : '　　　';
         const activeSlotCls = rec.activeItemId === item.id ? 'active-slot' : '';
         let fbHtml = '';
         if (rec.checked) {
           const ok = evaluateAnswer(item, itemRec);
           itemRec.isCorrect = ok;
+          const ansHtml = window.renderFullFurigana(item.answer, state.showFurigana);
           fbHtml = `<div class="feedback ${ok ? 'correct' : 'wrong'}" style="margin-top:8px; padding:8px 12px;">
             ${ok
-              ? `<strong>✓ Benar!</strong> <span class="jp">${escapeHtml(item.answer)}</span> — <em>${escapeHtml(item.meaning)}</em>`
-              : `<strong>✗ Belum tepat.</strong> Kunci: <strong class="jp">${escapeHtml(item.answer)}</strong> — <em>${escapeHtml(item.meaning)}</em>`}
+              ? `<strong>✓ Benar!</strong> <span class="jp">${ansHtml}</span> — <em>${escapeHtml(item.meaning)}</em>`
+              : `<strong>✗ Belum tepat.</strong> Kunci: <strong class="jp">${ansHtml}</strong> — <em>${escapeHtml(item.meaning)}</em>`}
           </div>`;
         }
         return `
@@ -1012,9 +1014,10 @@
     const ok = evaluateAnswer(q, rec);
     rec.isCorrect = ok;
     fb.classList.add(ok ? 'correct' : 'wrong');
+    const ansHtml = window.renderFullFurigana(q.answer, state.showFurigana);
     fb.innerHTML = ok
-      ? `<strong>✓ Benar!</strong> Jawaban: <span class="jp">${escapeHtml(q.answer)}</span> — <em>${escapeHtml(q.meaning)}</em>`
-      : `<strong>✗ Belum tepat.</strong> Kunci jawaban: <span class="jp" style="font-size:17px;">${escapeHtml(q.answer)}</span> — <em>${escapeHtml(q.meaning)}</em>`;
+      ? `<strong>✓ Benar!</strong> Jawaban: <span class="jp">${ansHtml}</span> — <em>${escapeHtml(q.meaning)}</em>`
+      : `<strong>✗ Belum tepat.</strong> Kunci jawaban: <span class="jp" style="font-size:17px;">${ansHtml}</span> — <em>${escapeHtml(q.meaning)}</em>`;
   }
 
   function renderNavButtons() {
