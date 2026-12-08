@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#3b5bfd" />
   <title>上級表記 I クイズ — Bab 13–24</title>
-  <link rel="manifest" href="manifest.json?v=14" />
+  <link rel="manifest" href="manifest.json?v=15" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <header class="topbar">
@@ -107,7 +107,10 @@
             <h2 style="margin:0;">📖 Pembahasan Per Bab</h2>
             <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">Pilih bab untuk melihat semua soal, jawaban, arti/penjelasan, dan furigana lengkap.</p>
           </div>
-          <button type="button" class="btn btn-primary" id="backToQuizFromReviewBtn">← Kembali</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-furigana-on" id="reviewFuriganaToggleBtn">あ Furigana: ON</button>
+            <button type="button" class="btn btn-primary" id="backToQuizFromReviewBtn">← Kembali</button>
+          </div>
         </div>
         <div id="reviewChapterNav" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;"></div>
         <div id="reviewBookList"></div>
@@ -115,8 +118,8 @@
     </section>
   </main>
 
-  <script src="romaji.js?v=14"></script>
-  <script src="furigana.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="romaji.js?v=15"></script>
+  <script src="furigana.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
