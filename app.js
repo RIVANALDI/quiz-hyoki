@@ -22,6 +22,15 @@
   // DOM helpers
   const $ = (id) => document.getElementById(id);
 
+  function speakJapanese(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ja-JP';
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -451,6 +460,9 @@
             <div style="font-size:13px; margin-top:4px;">
               <strong>Arti Jawaban:</strong> ${escapeHtml(item.meaning)}<br />
               ${item.sentenceMeaning ? `<strong>Arti Kalimat:</strong> <em>${escapeHtml(item.sentenceMeaning)}</em>` : ''}
+            </div>
+            <div style="margin-top:6px;">
+              <button type="button" class="btn btn-sm" data-tts="${escapeHtml(item.promptBefore + item.answer + item.promptAfter)}">🔊 Dengarkan Kalimat</button>
             </div>
           </div>`;
         }
@@ -1048,7 +1060,16 @@
         <strong>Arti Jawaban:</strong> ${escapeHtml(q.meaning)}<br />
         ${q.sentenceMeaning ? `<strong>Arti Kalimat:</strong> <em>${escapeHtml(q.sentenceMeaning)}</em>` : ''}
       </div>
+      <div style="margin-top:6px;">
+        <button type="button" class="btn btn-sm" id="feedbackTtsBtn">🔊 Dengarkan</button>
+      </div>
     `;
+    $('feedbackTtsBtn').addEventListener('click', () => {
+      const fullText = q.type === 'kanji_to_hiragana'
+        ? `${q.promptBefore}${q.answer}${q.promptAfter}`
+        : `${q.promptBefore}${q.answer}${q.promptAfter}`;
+      speakJapanese(fullText);
+    });
   }
 
   function renderNavButtons() {
@@ -1236,6 +1257,10 @@
       </h3>
       ${questionsHtml}
     `;
+
+    $('reviewBookList').querySelectorAll('[data-tts]').forEach((btn) => {
+      btn.addEventListener('click', () => speakJapanese(btn.dataset.tts));
+    });
   }
 
   $('openReviewBookBtn').addEventListener('click', () => {
