@@ -182,20 +182,98 @@
       .replace(/"/g, '&quot;');
   }
 
-  function renderWithFurigana(text, enabled) {
+  const EXTRA_FURIGANA_MAP = {
+    '錆びついている': 'さびついている',
+    '無駄遣い': 'むだづかい',
+    '競います': 'きそいます',
+    '慰めた': 'なぐさめた',
+    '尋ねた': 'たずねた',
+    '振り込': 'ふりこ',
+    '冷蔵庫': 'れいぞうこ',
+    '捜し物': 'さがしもの',
+    '咳払い': 'せきばらい',
+    '下積み': 'したづみ',
+    '激しい': 'はげしい',
+    '嘆いて': 'なげいて',
+    '縛ばり': 'しばり',
+    '奪った': 'うばった',
+    '揺れる': 'ゆれる',
+    '燃える': 'もえる',
+    '養う': 'やしなう',
+    '防ぐ': 'ふせぐ',
+    '唱え': 'となえ',
+    '荒い': 'あらい',
+    '偉い': 'えらい',
+    '巨大': 'きょだい',
+    '秘密': 'ひみつ',
+    '老人': 'ろうじん',
+    '熟語': 'じゅくご',
+    '魅力': 'みりょく',
+    '遺憾': 'いかん',
+    '創設': 'そうせつ',
+    '被害': 'ひがい',
+    '改善': 'かいぜん',
+    '足跡': 'あしあと',
+    '邪魔': 'じゃま',
+    '閏年': 'うるうどし',
+    '太陰': 'たいいん',
+    '弥生': 'やよい',
+    '維持': 'いじ',
+    '口癖': 'くちぐせ',
+    '税金': 'ぜいきん',
+    '新潮': 'しんちょう',
+    '単純': 'たんじゅん',
+    '活躍': 'かつやく',
+    '添付': 'てんぷ',
+    '優秀': 'ゆうしゅう',
+    '喜劇': 'きげき',
+    '特殊': 'とくしゅ',
+    '奏者': 'そうしゃ',
+    '故郷': 'こきょう',
+    '遅刻': 'ちこく',
+    '厄介': 'やっかい',
+    '患者': 'かんじゃ',
+    '録音': 'ろくおん',
+    '判断': 'はんだん',
+    '承知': 'しょうち',
+    '貧乏': 'びんぼう',
+    '鑑賞': 'かんしょう',
+    '漁師': 'りょうし',
+    '絶滅': 'ぜつめつ',
+    '牧草': 'ぼくそう',
+    '建築': 'けんちく',
+    '獲得': 'かくとく',
+    '衝撃': 'しょうげき',
+    '沈黙': 'ちんもく',
+    '厳': 'きび',
+    '嫁': 'よめ',
+    '毒': 'どく',
+    '照': 'て',
+    '謎': 'なぞ',
+    '棲': 'す',
+    '鐘': 'かね',
+    '網': 'あみ',
+    '蝶': 'ちょう'
+  };
+
+  const FULL_MAP = { ...FURIGANA_MAP, ...EXTRA_FURIGANA_MAP };
+  const FULL_KEYS = Object.keys(FULL_MAP).sort((a, b) => b.length - a.length);
+  const FULL_REGEX = new RegExp(`(${FULL_KEYS.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
+
+  function applyMap(text, enabled, regex, map) {
     if (!text) return '';
     if (!enabled) return escapeHtml(text);
 
     let result = '';
     let lastIdx = 0;
-    FURIGANA_REGEX.lastIndex = 0;
+    regex.lastIndex = 0;
     let match;
-    while ((match = FURIGANA_REGEX.exec(text)) !== null) {
+    while ((match = regex.exec(text)) !== null) {
       if (match.index > lastIdx) {
         result += escapeHtml(text.slice(lastIdx, match.index));
       }
       const word = match[1];
-      const reading = FURIGANA_MAP[word];
+      const reading = map[word];
       result += `<ruby>${escapeHtml(word)}<rt>${escapeHtml(reading)}</rt></ruby>`;
       lastIdx = match.index + word.length;
     }
@@ -205,5 +283,14 @@
     return result;
   }
 
+  function renderWithFurigana(text, enabled) {
+    return applyMap(text, enabled, FURIGANA_REGEX, FURIGANA_MAP);
+  }
+
+  function renderFullFurigana(text, enabled) {
+    return applyMap(text, enabled, FULL_REGEX, FULL_MAP);
+  }
+
   global.renderWithFurigana = renderWithFurigana;
+  global.renderFullFurigana = renderFullFurigana;
 })(window);
