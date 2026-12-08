@@ -691,6 +691,7 @@
     let flashRedPts = null;
     let hintTimer = null;
     let showHint = false;
+    let wrongStreak = 0;
 
     function renderWrittenBar() {
       const doneChars = chars.filter((_, idx) => rec.charIdxDone && rec.charIdxDone[idx]);
@@ -849,6 +850,7 @@
 
       if (expectedPath && matchStrokeToPath(pts, expectedPath, S).ok) {
         rec.charProgress[cIdx] = doneCount + 1;
+        wrongStreak = 0;
         showHint = false;
         drawAll();
 
@@ -873,7 +875,17 @@
         }
         renderDots();
       } else {
+        wrongStreak += 1;
         flashRedPts = pts;
+        if (wrongStreak > 3) {
+          showHint = true;
+          clearTimeout(hintTimer);
+          hintTimer = setTimeout(() => {
+            showHint = false;
+            drawAll();
+          }, 1800);
+          $('kanjiStrokeStatus').textContent = '💡 Salah > 3× — petunjuk goresan ditampilkan!';
+        }
         drawAll();
         setTimeout(() => {
           flashRedPts = null;
