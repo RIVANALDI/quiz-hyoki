@@ -1238,6 +1238,9 @@
             <strong>Arti Jawaban:</strong> ${escapeHtml(q.meaning)}<br />
             ${q.sentenceMeaning ? `<strong>Arti Kalimat:</strong> <em>${escapeHtml(q.sentenceMeaning)}</em>` : ''}
           </div>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn btn-sm" data-tts="${escapeHtml(q.promptBefore + (q.type === 'kanji_to_hiragana' ? q.target : q.answer) + q.promptAfter)}">🔊 Dengarkan Kalimat</button>
+          </div>
         </div>
       `;
     }).join('');
