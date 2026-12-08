@@ -2,7 +2,7 @@
 (function (global) {
   const FURIGANA_MAP = {
     // Compounds first (longest match)
-    '代表花': 'だいひょうばな',
+    '代表花': 'だいひょうか',
     '個人情報': 'こじんじょうほう',
     '想像力': 'そうぞうりょく',
     '月間報告書': 'げっかんほうこくしょ',
