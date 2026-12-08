@@ -88,16 +88,6 @@
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
-  // Mode selection
-  document.querySelectorAll('.mode-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      document.querySelectorAll('.mode-card').forEach((c) => c.classList.remove('selected'));
-      card.classList.add('selected');
-      state.mode = card.dataset.mode;
-      $('studentInfoFields').classList.toggle('hidden', state.mode !== 'exam');
-    });
-  });
-
   // Render chapters
   function renderChapterGrid() {
     const grid = $('chapterGrid');
@@ -131,17 +121,6 @@
 
   // Start Quiz
   $('startQuizBtn').addEventListener('click', () => {
-    if (state.mode === 'exam') {
-      const name = $('studentNameInput').value.trim();
-      const cls = $('studentClassInput').value.trim();
-      if (!name || !cls) {
-        alert('Mohon isi Nama Lengkap dan Kelas terlebih dahulu untuk Mode Ujian.');
-        return;
-      }
-      state.studentName = name;
-      state.studentClass = cls;
-    }
-
     state.shuffle = $('shuffleToggle').checked;
     let pool = [];
     for (const ch of quizData.chapters) {
@@ -973,8 +952,8 @@
     $('prevQBtn').disabled = state.currentIndex === 0;
     const isLast = state.currentIndex === state.questions.length - 1;
     $('nextQBtn').classList.toggle('hidden', isLast);
-    $('checkPracticeBtn').classList.toggle('hidden', state.mode !== 'practice');
-    $('finishQuizBtn').classList.toggle('hidden', !isLast && state.mode === 'exam');
+    $('checkPracticeBtn').classList.remove('hidden');
+    $('finishQuizBtn').classList.toggle('hidden', !isLast);
   }
 
   function renderDots() {
