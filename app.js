@@ -24,11 +24,20 @@
 
   function speakJapanese(text) {
     if (!('speechSynthesis' in window) || !text) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'ja-JP';
-    utter.rate = 0.92;
-    window.speechSynthesis.speak(utter);
+    const synth = window.speechSynthesis;
+    if (synth.speaking || synth.pending) {
+      synth.cancel();
+    }
+    setTimeout(() => {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = 0.92;
+      const voices = synth.getVoices ? synth.getVoices() : [];
+      const jpVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (jpVoice) utter.voice = jpVoice;
+      synth.resume();
+      synth.speak(utter);
+    }, 60);
   }
 
   function escapeHtml(str) {
