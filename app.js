@@ -1152,7 +1152,7 @@
 
   let returnTargetView = 'setupView';
   let activeReviewChapterId = null;
-  let reviewShowFurigana = true;
+  let reviewShowFurigana = false;
 
   $('reviewFuriganaToggleBtn').addEventListener('click', () => {
     reviewShowFurigana = !reviewShowFurigana;
