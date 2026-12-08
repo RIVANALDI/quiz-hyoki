@@ -125,8 +125,28 @@
     let pool = [];
     for (const ch of quizData.chapters) {
       if (state.chapterScope === 'all' || state.chapterScope === ch.id) {
+        const normalQs = [];
+        const wbQs = [];
         for (const q of ch.questions) {
-          pool.push({ ...q, chapterId: ch.id, chapterLabel: ch.label });
+          if (q.type === 'word_bank') {
+            wbQs.push({ ...q, chapterId: ch.id, chapterLabel: ch.label });
+          } else {
+            normalQs.push({ ...q, chapterId: ch.id, chapterLabel: ch.label });
+          }
+        }
+        const orderedNormal = state.shuffle ? shuffleArray(normalQs) : normalQs;
+        pool.push(...orderedNormal);
+        if (wbQs.length > 0) {
+          const orderedWb = state.shuffle ? shuffleArray(wbQs) : wbQs;
+          pool.push({
+            id: `${ch.id}-wb-group`,
+            chapterId: ch.id,
+            chapterLabel: ch.label,
+            section: wbQs[0].section,
+            type: 'word_bank_group',
+            wordBank: wbQs[0].wordBank || [],
+            items: orderedWb
+          });
         }
       }
     }
@@ -314,27 +334,29 @@
 
     const typeLabels = {
       kanji_to_hiragana: 'Kanji → Hiragana (Ketik)',
-      hiragana_to_kanji: 'Hiragana → Kanji (Tulis / Susun)',
-      word_bank: 'Isi Rumpang (Bank Kata)'
+      hiragana_to_kanji: 'Hiragana → Kanji (Tulis)',
+      word_bank_group: 'Isi Rumpang (1 Halaman per Bab)'
     };
     $('qTypeBadge').textContent = typeLabels[q.type] || q.type;
     $('qProgressText').textContent = `${state.currentIndex + 1} / ${total}`;
     $('qProgressFill').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
 
     // Instruction & Sentence (Furigana only on surrounding context, never on target/blank)
-    const beforeHtml = window.renderWithFurigana(q.promptBefore, state.showFurigana);
-    const afterHtml = window.renderWithFurigana(q.promptAfter, state.showFurigana);
-
-    if (q.type === 'kanji_to_hiragana') {
-      $('qInstruction').textContent = 'Tuliskan cara baca (hiragana) dari kata yang bergaris bawah:';
-      $('qSentence').innerHTML = `${beforeHtml}<span class="target-underline">${escapeHtml(q.target)}</span>${afterHtml}`;
-    } else if (q.type === 'hiragana_to_kanji') {
-      $('qInstruction').textContent = 'Tuliskan Kanji yang tepat untuk kata hiragana yang bergaris bawah:';
-      $('qSentence').innerHTML = `${beforeHtml}<span class="target-underline">${escapeHtml(q.target)}</span>${afterHtml}`;
+    if (q.type === 'word_bank_group') {
+      $('qInstruction').textContent = 'Klik atau seret (drag-and-drop) kata dari bank kata ke kotak kosong pada setiap kalimat:';
+      $('qSentence').classList.add('hidden');
     } else {
-      $('qInstruction').textContent = 'Klik atau seret (drag-and-drop) kata yang tepat dari bank kata ke dalam kotak kosong:';
-      const filledText = rec.value ? escapeHtml(rec.value) : '　　　';
-      $('qSentence').innerHTML = `${beforeHtml}<span id="blankSlot" class="blank-slot ${rec.value ? 'filled' : ''}" title="Klik untuk kosongkan">${filledText}</span>${afterHtml}`;
+      $('qSentence').classList.remove('hidden');
+      const beforeHtml = window.renderWithFurigana(q.promptBefore, state.showFurigana);
+      const afterHtml = window.renderWithFurigana(q.promptAfter, state.showFurigana);
+
+      if (q.type === 'kanji_to_hiragana') {
+        $('qInstruction').textContent = 'Tuliskan cara baca (hiragana) dari kata yang bergaris bawah:';
+        $('qSentence').innerHTML = `${beforeHtml}<span class="target-underline">${escapeHtml(q.target)}</span>${afterHtml}`;
+      } else {
+        $('qInstruction').textContent = 'Tuliskan Kanji yang tepat untuk kata hiragana yang bergaris bawah:';
+        $('qSentence').innerHTML = `${beforeHtml}<span class="target-underline">${escapeHtml(q.target)}</span>${afterHtml}`;
+      }
     }
 
     renderAnswerArea(q, rec);
@@ -391,22 +413,63 @@
       return;
     }
 
-    if (q.type === 'word_bank') {
+    if (q.type === 'word_bank_group') {
+      const usedWords = new Set(
+        q.items.map((item) => getAnswerRecord(item.id).value).filter(Boolean)
+      );
+      if (!rec.activeItemId || !q.items.some((x) => x.id === rec.activeItemId)) {
+        const firstEmpty = q.items.find((item) => !getAnswerRecord(item.id).value);
+        rec.activeItemId = firstEmpty ? firstEmpty.id : q.items[0].id;
+      }
+
       const bankHtml = (q.wordBank || []).map((word) => {
-        const active = rec.value === word ? 'active' : '';
-        return `<button type="button" class="word-chip jp ${active}" draggable="true" data-word="${escapeHtml(word)}">${escapeHtml(word)}</button>`;
+        const usedCls = usedWords.has(word) ? 'used' : '';
+        return `<button type="button" class="word-chip jp ${usedCls}" draggable="true" data-word="${escapeHtml(word)}">${escapeHtml(word)}</button>`;
+      }).join('');
+
+      const rowsHtml = q.items.map((item, idx) => {
+        const itemRec = getAnswerRecord(item.id);
+        const bHtml = window.renderWithFurigana(item.promptBefore, state.showFurigana);
+        const aHtml = window.renderWithFurigana(item.promptAfter, state.showFurigana);
+        const filled = itemRec.value ? escapeHtml(itemRec.value) : '　　　';
+        const activeSlotCls = rec.activeItemId === item.id ? 'active-slot' : '';
+        let fbHtml = '';
+        if (rec.checked) {
+          const ok = evaluateAnswer(item, itemRec);
+          itemRec.isCorrect = ok;
+          fbHtml = `<div class="feedback ${ok ? 'correct' : 'wrong'}" style="margin-top:8px; padding:8px 12px;">
+            ${ok
+              ? `<strong>✓ Benar!</strong> <span class="jp">${escapeHtml(item.answer)}</span> — <em>${escapeHtml(item.meaning)}</em>`
+              : `<strong>✗ Belum tepat.</strong> Kunci: <strong class="jp">${escapeHtml(item.answer)}</strong> — <em>${escapeHtml(item.meaning)}</em>`}
+          </div>`;
+        }
+        return `
+          <div class="wb-row">
+            <div class="wb-row-sentence jp">
+              <strong style="font-size:14px; color:var(--muted); margin-right:6px;">${idx + 1}.</strong>
+              ${bHtml}<span class="blank-slot ${itemRec.value ? 'filled' : ''} ${activeSlotCls}" data-item-id="${escapeHtml(item.id)}" title="Klik untuk pilih atau kosongkan">${filled}</span>${aHtml}
+            </div>
+            ${fbHtml}
+          </div>
+        `;
       }).join('');
 
       area.innerHTML = `
-        <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Bank Kata (Klik atau Drag ke kotak):</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Bank Kata (Klik atau Drag ke kotak kosong):</div>
         <div class="word-bank">${bankHtml}</div>
+        <div class="wb-group-list">${rowsHtml}</div>
       `;
 
-      const slot = $('blankSlot');
-      if (slot) {
+      area.querySelectorAll('.blank-slot').forEach((slot) => {
+        const itemId = slot.dataset.itemId;
+        const itemRec = getAnswerRecord(itemId);
+
         slot.addEventListener('click', () => {
-          rec.value = '';
-          rec.checked = false;
+          if (itemRec.value) {
+            itemRec.value = '';
+            rec.checked = false;
+          }
+          rec.activeItemId = itemId;
           renderCurrentQuestion();
         });
         slot.addEventListener('dragover', (e) => {
@@ -421,17 +484,23 @@
           slot.classList.remove('drag-over');
           const word = e.dataTransfer.getData('text/plain');
           if (word) {
-            rec.value = word;
+            itemRec.value = word;
             rec.checked = false;
+            const nextEmpty = q.items.find((it) => !getAnswerRecord(it.id).value);
+            if (nextEmpty) rec.activeItemId = nextEmpty.id;
             renderCurrentQuestion();
           }
         });
-      }
+      });
 
       area.querySelectorAll('.word-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
-          rec.value = chip.dataset.word;
+          const targetId = rec.activeItemId || q.items[0].id;
+          const itemRec = getAnswerRecord(targetId);
+          itemRec.value = chip.dataset.word;
           rec.checked = false;
+          const nextEmpty = q.items.find((it) => !getAnswerRecord(it.id).value);
+          if (nextEmpty) rec.activeItemId = nextEmpty.id;
           renderCurrentQuestion();
         });
         chip.addEventListener('dragstart', (e) => {
@@ -934,7 +1003,7 @@
 
   function renderFeedback(q, rec) {
     const fb = $('qFeedback');
-    if (state.mode !== 'practice' || !rec.checked) {
+    if (q.type === 'word_bank_group' || state.mode !== 'practice' || !rec.checked) {
       fb.classList.add('hidden');
       return;
     }
@@ -960,7 +1029,9 @@
     const dots = $('qDots');
     dots.innerHTML = state.questions.map((q, i) => {
       const rec = state.answers[q.id];
-      const hasVal = rec && (rec.value || rec.drawingDataUrl);
+      const hasVal = q.type === 'word_bank_group'
+        ? q.items.some((it) => Boolean(getAnswerRecord(it.id).value))
+        : (rec && (rec.value || rec.drawingDataUrl));
       const cls = [
         'q-dot',
         i === state.currentIndex ? 'current' : '',
@@ -994,6 +1065,12 @@
   $('checkPracticeBtn').addEventListener('click', () => {
     const q = state.questions[state.currentIndex];
     const rec = getAnswerRecord(q.id);
+    if (q.type === 'word_bank_group') {
+      rec.checked = true;
+      renderAnswerArea(q, rec);
+      renderDots();
+      return;
+    }
     if (q.type === 'kanji_to_hiragana') {
       rec.value = window.romajiToHiragana(rec.value, true);
     }
@@ -1003,14 +1080,23 @@
   });
 
   $('finishQuizBtn').addEventListener('click', async () => {
-    const unansweredCount = state.questions.filter((q) => {
+    const flatQuestions = [];
+    for (const q of state.questions) {
+      if (q.type === 'word_bank_group') {
+        flatQuestions.push(...q.items);
+      } else {
+        flatQuestions.push(q);
+      }
+    }
+
+    const unansweredCount = flatQuestions.filter((q) => {
       const rec = state.answers[q.id];
       return !rec || (!String(rec.value || '').trim() && !rec.drawingDataUrl);
     }).length;
 
     const warningMsg = unansweredCount > 0
-      ? `Peringatan: Masih ada ${unansweredCount} dari ${state.questions.length} soal yang belum dijawab.\n\nApakah Anda yakin ingin menyelesaikan kuis dan melihat hasil sekarang?`
-      : `Semua ${state.questions.length} soal sudah dijawab.\n\nApakah Anda yakin ingin menyelesaikan kuis dan melihat hasil sekarang?`;
+      ? `Peringatan: Masih ada ${unansweredCount} dari ${flatQuestions.length} soal yang belum dijawab.\n\nApakah Anda yakin ingin menyelesaikan kuis dan melihat hasil sekarang?`
+      : `Semua ${flatQuestions.length} soal sudah dijawab.\n\nApakah Anda yakin ingin menyelesaikan kuis dan melihat hasil sekarang?`;
 
     if (!confirm(warningMsg)) {
       return;
@@ -1020,7 +1106,7 @@
     state.elapsedSeconds = Math.floor((Date.now() - state.startTime) / 1000);
 
     let score = 0;
-    const reviewItems = state.questions.map((q) => {
+    const reviewItems = flatQuestions.map((q) => {
       const rec = getAnswerRecord(q.id);
       if (q.type === 'kanji_to_hiragana') {
         rec.value = window.romajiToHiragana(rec.value, true);
@@ -1040,44 +1126,8 @@
       };
     });
 
-    const maxScore = state.questions.length;
+    const maxScore = flatQuestions.length;
     const pct = maxScore > 0 ? Math.round((score / maxScore) * 1000) / 10 : 0;
-
-    if (state.mode === 'exam') {
-      const payload = {
-        studentName: state.studentName,
-        studentClass: state.studentClass,
-        chapterScope: state.chapterScope,
-        score,
-        maxScore,
-        percentage: pct,
-        durationSeconds: state.elapsedSeconds,
-        answers: reviewItems
-      };
-
-      if (USE_LOCAL_STORAGE) {
-        const list = JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || '[]');
-        list.unshift({
-          id: Date.now(),
-          student_name: payload.studentName,
-          student_class: payload.studentClass,
-          chapter_scope: payload.chapterScope,
-          score: payload.score,
-          max_score: payload.maxScore,
-          percentage: pct,
-          duration_seconds: payload.durationSeconds,
-          answers: reviewItems,
-          created_at: new Date().toLocaleString('id-ID')
-        });
-        localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify(list));
-      } else {
-        await fetch('/api/submissions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      }
-    }
 
     showResultView(score, maxScore, pct, reviewItems);
   });

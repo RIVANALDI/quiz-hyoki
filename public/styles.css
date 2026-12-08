@@ -468,6 +468,39 @@ body {
   color: #fff;
 }
 
+.word-chip.used {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.wb-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.wb-row {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.wb-row-sentence {
+  font-size: 20px;
+  line-height: 2.0;
+}
+
+.wb-row-sentence ruby rt {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.blank-slot.active-slot {
+  box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.25);
+}
+
 /* Kanji Drawing Pad & Tile Builder */
 .method-switch {
   display: inline-flex;
