@@ -1150,6 +1150,14 @@
 
   let returnTargetView = 'setupView';
   let activeReviewChapterId = null;
+  let reviewShowFurigana = true;
+
+  $('reviewFuriganaToggleBtn').addEventListener('click', () => {
+    reviewShowFurigana = !reviewShowFurigana;
+    $('reviewFuriganaToggleBtn').textContent = reviewShowFurigana ? 'あ Furigana: ON' : 'あ Furigana: OFF';
+    $('reviewFuriganaToggleBtn').classList.toggle('btn-furigana-on', reviewShowFurigana);
+    renderReviewBook();
+  });
 
   function renderReviewBook() {
     if (!quizData || !quizData.chapters.length) return;
@@ -1175,13 +1183,13 @@
     if (!ch) return;
 
     const questionsHtml = ch.questions.map((q, idx) => {
-      const bHtml = window.renderFullFurigana(q.promptBefore, true);
+      const bHtml = window.renderFullFurigana(q.promptBefore, reviewShowFurigana);
       const isBlank = q.type === 'word_bank';
       const tHtml = isBlank
-        ? `<span class="target-underline">${window.renderFullFurigana(q.answer, true)}</span>`
-        : `<span class="target-underline">${window.renderFullFurigana(q.target, true)}</span>`;
-      const aHtml = window.renderFullFurigana(q.promptAfter, true);
-      const ansHtml = window.renderFullFurigana(q.answer, true);
+        ? `<span class="target-underline">${window.renderFullFurigana(q.answer, reviewShowFurigana)}</span>`
+        : `<span class="target-underline">${window.renderFullFurigana(q.target, reviewShowFurigana)}</span>`;
+      const aHtml = window.renderFullFurigana(q.promptAfter, reviewShowFurigana);
+      const ansHtml = window.renderFullFurigana(q.answer, reviewShowFurigana);
       const hist = historyMap.get(q.id);
       const userBadge = hist
         ? `<span class="badge" style="margin-left:6px; background:${hist.isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${hist.isCorrect ? 'var(--success)' : 'var(--danger)'};">
