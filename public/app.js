@@ -22,22 +22,50 @@
   // DOM helpers
   const $ = (id) => document.getElementById(id);
 
+  let ttsAudio = null;
+
+  function playFallbackTts(text) {
+    try {
+      if (ttsAudio) {
+        ttsAudio.pause();
+      }
+      const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=${encodeURIComponent(text)}`;
+      ttsAudio = new Audio(url);
+      ttsAudio.play().catch(() => {});
+    } catch {}
+  }
+
   function speakJapanese(text) {
-    if (!('speechSynthesis' in window) || !text) return;
+    if (!text) return;
+    if (!('speechSynthesis' in window)) {
+      playFallbackTts(text);
+      return;
+    }
     const synth = window.speechSynthesis;
     if (synth.speaking || synth.pending) {
       synth.cancel();
     }
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ja-JP';
+    utter.rate = 0.92;
+    const voices = synth.getVoices ? synth.getVoices() : [];
+    const jpVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+    if (jpVoice) utter.voice = jpVoice;
+
+    let started = false;
+    utter.onstart = () => { started = true; };
+    utter.onerror = () => {
+      if (!started) playFallbackTts(text);
+    };
+
+    synth.resume();
+    synth.speak(utter);
+
     setTimeout(() => {
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ja-JP';
-      utter.rate = 0.92;
-      const voices = synth.getVoices ? synth.getVoices() : [];
-      const jpVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
-      if (jpVoice) utter.voice = jpVoice;
-      synth.resume();
-      synth.speak(utter);
-    }, 60);
+      if (!started && !synth.speaking) {
+        playFallbackTts(text);
+      }
+    }, 450);
   }
 
   function escapeHtml(str) {
