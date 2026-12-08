@@ -68,6 +68,13 @@
     }, 450);
   }
 
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tts]');
+    if (btn) {
+      speakJapanese(btn.dataset.tts);
+    }
+  });
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
