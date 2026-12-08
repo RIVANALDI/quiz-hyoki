@@ -630,17 +630,19 @@
     const firstHalfCos = vecCosine(uStart, uPts[mid], rStart, refPts[mid]);
     const secondHalfCos = vecCosine(uPts[mid], uEnd, refPts[mid], rEnd);
 
+    const uLen = polylineLength(userPts);
+    const rLen = polylineLength(refPts);
     const rNet = Math.hypot(rEnd.x - rStart.x, rEnd.y - rStart.y);
-    if (rNet > boxSize * 0.08 && overallCos < 0.35) {
+    const isCurved = rLen > rNet * 1.35;
+
+    if (rNet > boxSize * 0.08 && overallCos < (isCurved ? 0.15 : 0.35)) {
       return { ok: false };
     }
-    if (firstHalfCos < 0.20 || secondHalfCos < 0.20) {
+    if (!isCurved && (firstHalfCos < 0.20 || secondHalfCos < 0.20)) {
       return { ok: false };
     }
 
     // 2. Stroke length ratio check
-    const uLen = polylineLength(userPts);
-    const rLen = polylineLength(refPts);
     const maxLenMult = rLen < boxSize * 0.22 ? 3.5 : 2.3;
     if (uLen < rLen * 0.30 || uLen > rLen * maxLenMult) {
       return { ok: false };
