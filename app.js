@@ -1136,56 +1136,68 @@
   }
 
   let returnTargetView = 'setupView';
+  let activeReviewChapterId = null;
 
   function renderReviewBook() {
-    if (!quizData) return;
+    if (!quizData || !quizData.chapters.length) return;
+    if (!activeReviewChapterId || !quizData.chapters.some((c) => c.id === activeReviewChapterId)) {
+      activeReviewChapterId = quizData.chapters[0].id;
+    }
+
     const historyMap = new Map(loadReviewHistory().map((item) => [item.id, item]));
 
-    $('reviewChapterNav').innerHTML = quizData.chapters.map((ch) =>
-      `<a href="#rev-${escapeHtml(ch.id)}" class="btn btn-sm">${escapeHtml(ch.label)}</a>`
-    ).join('');
+    $('reviewChapterNav').innerHTML = quizData.chapters.map((ch) => {
+      const activeCls = ch.id === activeReviewChapterId ? 'btn-primary' : '';
+      return `<button type="button" class="btn btn-sm ${activeCls}" data-rev-ch="${escapeHtml(ch.id)}">${escapeHtml(ch.label)}</button>`;
+    }).join('');
 
-    $('reviewBookList').innerHTML = quizData.chapters.map((ch) => {
-      const questionsHtml = ch.questions.map((q, idx) => {
-        const bHtml = window.renderFullFurigana(q.promptBefore, true);
-        const isBlank = q.type === 'word_bank';
-        const tHtml = isBlank
-          ? `<span class="target-underline">${window.renderFullFurigana(q.answer, true)}</span>`
-          : `<span class="target-underline">${window.renderFullFurigana(q.target, true)}</span>`;
-        const aHtml = window.renderFullFurigana(q.promptAfter, true);
-        const ansHtml = window.renderFullFurigana(q.answer, true);
-        const hist = historyMap.get(q.id);
-        const userBadge = hist
-          ? `<span class="badge" style="margin-left:6px; background:${hist.isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${hist.isCorrect ? 'var(--success)' : 'var(--danger)'};">
-              ${hist.isCorrect ? '✓ Jawaban Anda Benar' : '✗ Jawaban Anda: ' + escapeHtml(hist.userAnswer || '(kosong)')}
-            </span>`
-          : '';
+    $('reviewChapterNav').querySelectorAll('[data-rev-ch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeReviewChapterId = btn.dataset.revCh;
+        renderReviewBook();
+      });
+    });
 
-        return `
-          <div style="padding:12px 14px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; background:var(--surface);">
-            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">
-              <strong>${idx + 1}. ${escapeHtml(q.section)}</strong>${userBadge}
-            </div>
-            <div class="jp" style="font-size:19px; line-height:2.05; margin-bottom:6px;">
-              ${bHtml}${tHtml}${aHtml}
-            </div>
-            <div style="font-size:14px;">
-              Jawaban: <strong class="jp" style="color:var(--primary);">${ansHtml}</strong>
-              · Arti / Penjelasan: <em>${escapeHtml(q.meaning)}</em>
-            </div>
-          </div>
-        `;
-      }).join('');
+    const ch = quizData.chapters.find((c) => c.id === activeReviewChapterId);
+    if (!ch) return;
+
+    const questionsHtml = ch.questions.map((q, idx) => {
+      const bHtml = window.renderFullFurigana(q.promptBefore, true);
+      const isBlank = q.type === 'word_bank';
+      const tHtml = isBlank
+        ? `<span class="target-underline">${window.renderFullFurigana(q.answer, true)}</span>`
+        : `<span class="target-underline">${window.renderFullFurigana(q.target, true)}</span>`;
+      const aHtml = window.renderFullFurigana(q.promptAfter, true);
+      const ansHtml = window.renderFullFurigana(q.answer, true);
+      const hist = historyMap.get(q.id);
+      const userBadge = hist
+        ? `<span class="badge" style="margin-left:6px; background:${hist.isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${hist.isCorrect ? 'var(--success)' : 'var(--danger)'};">
+            ${hist.isCorrect ? '✓ Jawaban Anda Benar' : '✗ Jawaban Anda: ' + escapeHtml(hist.userAnswer || '(kosong)')}
+          </span>`
+        : '';
 
       return `
-        <div id="rev-${escapeHtml(ch.id)}" style="margin-bottom:24px;">
-          <h3 style="margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--primary-soft); color:var(--primary);">
-            ${escapeHtml(ch.label)} (${escapeHtml(ch.jpTitle)}) — ${ch.questions.length} Soal
-          </h3>
-          ${questionsHtml}
+        <div style="padding:12px 14px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; background:var(--surface);">
+          <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">
+            <strong>${idx + 1}. ${escapeHtml(q.section)}</strong>${userBadge}
+          </div>
+          <div class="jp" style="font-size:19px; line-height:2.05; margin-bottom:6px;">
+            ${bHtml}${tHtml}${aHtml}
+          </div>
+          <div style="font-size:14px;">
+            Jawaban: <strong class="jp" style="color:var(--primary);">${ansHtml}</strong>
+            · Arti / Penjelasan: <em>${escapeHtml(q.meaning)}</em>
+          </div>
         </div>
       `;
     }).join('');
+
+    $('reviewBookList').innerHTML = `
+      <h3 style="margin:0 0 12px; padding-bottom:6px; border-bottom:2px solid var(--primary-soft); color:var(--primary);">
+        ${escapeHtml(ch.label)} (${escapeHtml(ch.jpTitle)}) — ${ch.questions.length} Soal
+      </h3>
+      ${questionsHtml}
+    `;
   }
 
   $('openReviewBookBtn').addEventListener('click', () => {
