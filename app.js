@@ -37,15 +37,16 @@
 
   function speakJapanese(text) {
     if (!text) return;
+    const spokenText = window.toTtsReading ? window.toTtsReading(text) : text;
     if (!('speechSynthesis' in window)) {
-      playFallbackTts(text);
+      playFallbackTts(spokenText);
       return;
     }
     const synth = window.speechSynthesis;
     if (synth.speaking || synth.pending) {
       synth.cancel();
     }
-    const utter = new SpeechSynthesisUtterance(text);
+    const utter = new SpeechSynthesisUtterance(spokenText);
     utter.lang = 'ja-JP';
     utter.rate = 0.92;
     const voices = synth.getVoices ? synth.getVoices() : [];
@@ -55,7 +56,7 @@
     let started = false;
     utter.onstart = () => { started = true; };
     utter.onerror = () => {
-      if (!started) playFallbackTts(text);
+      if (!started) playFallbackTts(spokenText);
     };
 
     synth.resume();
@@ -63,7 +64,7 @@
 
     setTimeout(() => {
       if (!started && !synth.speaking) {
-        playFallbackTts(text);
+        playFallbackTts(spokenText);
       }
     }, 450);
   }

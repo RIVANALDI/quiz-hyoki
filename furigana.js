@@ -366,6 +366,12 @@
     return applyMap(text, enabled, FULL_REGEX, FULL_MAP);
   }
 
+  function toTtsReading(text) {
+    if (!text) return '';
+    return String(text).replace(FULL_REGEX, (m) => FULL_MAP[m] || m);
+  }
+
   global.renderWithFurigana = renderWithFurigana;
   global.renderFullFurigana = renderFullFurigana;
+  global.toTtsReading = toTtsReading;
 })(window);
