@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quiz-hyoki-v7';
+const CACHE_NAME = 'quiz-hyoki-v8';
 const ASSETS = ['./', 'index.html', 'styles.css', 'romaji.js', 'furigana.js', 'app.js', 'manifest.json', 'icon.svg', 'quizzes.json'];
 
 self.addEventListener('install', (event) => {

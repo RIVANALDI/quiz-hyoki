@@ -786,6 +786,13 @@ th {
   .card {
     padding: 14px;
   }
+  .chapter-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .chapter-btn {
+    padding: 10px;
+  }
   .question-sentence {
     font-size: 19px;
     padding: 12px 14px;
