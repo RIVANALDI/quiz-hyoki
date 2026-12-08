@@ -68,6 +68,18 @@
     }, 450);
   }
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if ($('runnerView').classList.contains('hidden')) return;
+    const q = state.questions[state.currentIndex];
+    if (!q) return;
+    const rec = getAnswerRecord(q.id);
+    if (rec.checked && state.currentIndex < state.questions.length - 1) {
+      e.preventDefault();
+      $('nextQBtn').click();
+    }
+  });
+
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-tts]');
     if (btn) {
