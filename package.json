@@ -1,0 +1,12 @@
+{
+  "name": "quiz-hyoki",
+  "version": "1.0.0",
+  "description": "Website Kuis & Latihan 上級表記 I (Bab 13-24) dengan metode pengisian adaptif dan dashboard guru",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

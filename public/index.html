@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <title>上級表記 I クイズ — Bab 13–24</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHomeBtn" title="Kembali ke Home">
+        <div class="brand-badge jp">漢</div>
+        <div>
+          <h1 class="jp">上級表記 I クイズ</h1>
+          <p>Latihan &amp; Ujian Kanji / Hyoki (Bab 13–24)</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn tab-btn active" id="navQuizBtn" data-tab="quiz">Kuis &amp; Latihan</button>
+        <button class="btn tab-btn" id="navAdminBtn" data-tab="admin">Dashboard Guru</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB: QUIZ -->
+    <section id="tabQuiz">
+      <!-- Setup Screen -->
+      <div id="setupView" class="card">
+        <h2 style="margin-top:0;">Pilih Mode &amp; Bab</h2>
+
+        <div class="mode-grid">
+          <div class="mode-card selected" data-mode="practice">
+            <h3>Mode Latihan Bebas</h3>
+            <p>Cek jawaban langsung per soal beserta arti dan kunci jawaban.</p>
+          </div>
+          <div class="mode-card" data-mode="exam">
+            <h3>Mode Ujian / Kuis</h3>
+            <p>Isi Nama &amp; Kelas, dikerjakan berurutan dengan timer, nilai tersimpan ke dashboard guru.</p>
+          </div>
+        </div>
+
+        <div id="studentInfoFields" class="form-row hidden">
+          <div class="field">
+            <label for="studentNameInput">Nama Lengkap</label>
+            <input id="studentNameInput" class="input" type="text" placeholder="Contoh: Budi Santoso" />
+          </div>
+          <div class="field">
+            <label for="studentClassInput">Kelas</label>
+            <input id="studentClassInput" class="input" type="text" placeholder="Contoh: 3A / JPT-2" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Pilih Cakupan Bab</strong>
+          <label style="font-size:13px; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="shuffleToggle" />
+            Acak urutan soal
+          </label>
+        </div>
+
+        <div id="chapterGrid" class="chapter-grid"></div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn btn-primary" id="startQuizBtn">Mulai Kerjakan →</button>
+        </div>
+      </div>
+
+      <!-- Quiz Runner Screen -->
+      <div id="runnerView" class="card hidden">
+        <div class="quiz-header">
+          <div class="badges">
+            <span class="badge badge-primary" id="qChapterBadge"></span>
+            <span class="badge" id="qSectionBadge"></span>
+            <span class="badge" id="qTypeBadge"></span>
+          </div>
+          <div class="badges">
+            <span class="badge" id="qProgressText">1 / 10</span>
+            <span class="badge hidden" id="qTimerBadge">00:00</span>
+            <button class="btn btn-sm" id="quitQuizBtn">Keluar</button>
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="qProgressFill" style="width:0%"></div>
+        </div>
+
+        <div id="qInstruction" style="font-size:13.5px; color:var(--muted); margin-bottom:6px;"></div>
+        <div id="qSentence" class="question-sentence jp"></div>
+
+        <!-- Dynamic Answer Area -->
+        <div id="qAnswerArea"></div>
+
+        <!-- Practice Feedback -->
+        <div id="qFeedback" class="feedback hidden"></div>
+
+        <div class="quiz-footer">
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="prevQBtn">← Sebelumnya</button>
+            <button class="btn" id="nextQBtn">Berikutnya →</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary hidden" id="checkPracticeBtn">Periksa Jawaban</button>
+            <button class="btn btn-success hidden" id="finishQuizBtn">Selesai &amp; Lihat Hasil</button>
+          </div>
+        </div>
+
+        <div id="qDots" class="q-dots"></div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="resultView" class="card hidden">
+        <h2 style="margin-top:0;">Hasil Kuis</h2>
+        <div class="stat-grid" id="resultStats"></div>
+        <div id="resultReviewList"></div>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="retryBtn">Kerjakan Lagi</button>
+          <button class="btn" id="backHomeBtn">Kembali ke Pilihan Bab</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: ADMIN DASHBOARD -->
+    <section id="tabAdmin" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">Dashboard Guru</h2>
+            <p style="margin:2px 0 0; font-size:13px; color:var(--muted);" id="adminStorageHint">
+              Data tersimpan di database SQLite server.
+            </p>
+          </div>
+          <div class="method-switch" style="margin:0;">
+            <button class="active" id="adminSubResultsBtn" data-sub="results">Rekap Nilai Siswa</button>
+            <button id="adminSubKeysBtn" data-sub="keys">Review &amp; Edit Kunci Jawaban</button>
+          </div>
+        </div>
+
+        <!-- Subtab: Results -->
+        <div id="adminResultsPane">
+          <div class="stat-grid" id="adminStats"></div>
+
+          <div class="form-row" style="align-items:end;">
+            <div class="field">
+              <label for="adminFilterChapter">Filter Bab</label>
+              <select id="adminFilterChapter" class="input">
+                <option value="all_filter">Semua Rekapan</option>
+                <option value="all">Ujian Semua Bab (13-24)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="adminSearchInput">Cari Nama / Kelas</label>
+              <input id="adminSearchInput" class="input" type="text" placeholder="Ketik nama atau kelas..." />
+            </div>
+            <div class="field" style="display:flex; gap:8px;">
+              <button class="btn" id="adminRefreshBtn">Refresh</button>
+              <a class="btn btn-primary" id="adminExportCsvBtn" href="/api/submissions/export.csv">Export CSV</a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Nama</th>
+                  <th>Kelas</th>
+                  <th>Bab</th>
+                  <th>Skor</th>
+                  <th>Nilai</th>
+                  <th>Durasi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminSubmissionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Subtab: Answer Keys -->
+        <div id="adminKeysPane" class="hidden">
+          <div class="field" style="max-width:280px; margin-bottom:14px;">
+            <label for="adminKeyChapterSelect">Pilih Bab</label>
+            <select id="adminKeyChapterSelect" class="input"></select>
+          </div>
+          <div id="adminKeysList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;" id="modalTitle">Detail Jawaban</h3>
+        <button class="btn btn-sm" id="closeModalBtn">Tutup</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="romaji.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

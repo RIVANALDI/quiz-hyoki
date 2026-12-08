@@ -1,0 +1,1200 @@
+{
+  "title": "上級表記 I クイズ (Bab 13–24)",
+  "chapters": [
+    {
+      "id": "13-15",
+      "label": "Bab 13-15",
+      "jpTitle": "第13～15課",
+      "sourceFile": "上級表記Iクイズ13-15.docx",
+      "questions": [
+        {
+          "id": "13-15-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "ストレスは健康に",
+          "target": "影響",
+          "promptAfter": "する。",
+          "answer": "えいきょう",
+          "acceptAnswers": ["えいきょう"],
+          "meaning": "pengaruh / dampak"
+        },
+        {
+          "id": "13-15-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "",
+          "target": "向日葵",
+          "promptAfter": "は夏の代表花です。",
+          "answer": "ひまわり",
+          "acceptAnswers": ["ひまわり"],
+          "meaning": "bunga matahari"
+        },
+        {
+          "id": "13-15-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "男の学生は",
+          "target": "謙遜",
+          "promptAfter": "しながらも、自慢してください。",
+          "answer": "けんそん",
+          "acceptAnswers": ["けんそん"],
+          "meaning": "rendah hati"
+        },
+        {
+          "id": "13-15-p2-1",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "私たちのチームは強いチームと",
+          "target": "きそいます",
+          "promptAfter": "。",
+          "answer": "競います",
+          "acceptAnswers": ["競います", "競"],
+          "meaning": "bersaing / berkompetisi"
+        },
+        {
+          "id": "13-15-p2-2",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "ジャカルタはインドネシアで一番",
+          "target": "きょだい",
+          "promptAfter": "な都市だ。",
+          "answer": "巨大",
+          "acceptAnswers": ["巨大"],
+          "meaning": "raksasa / sangat besar"
+        },
+        {
+          "id": "13-15-p2-3",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "地震で建物が",
+          "target": "ゆれる",
+          "promptAfter": "。",
+          "answer": "揺れる",
+          "acceptAnswers": ["揺れる", "揺"],
+          "meaning": "bergoyang / bergetar"
+        },
+        {
+          "id": "13-15-p3-1",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "彼は",
+          "promptAfter": "学者で、さらによいことには、いい先生だ。",
+          "answer": "偉い",
+          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
+          "meaning": "hebat / terkemuka"
+        },
+        {
+          "id": "13-15-p3-2",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "彼女の",
+          "promptAfter": "は言葉で言えない。",
+          "answer": "魅力",
+          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
+          "meaning": "pesona / daya tarik"
+        },
+        {
+          "id": "13-15-p3-3",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "彼の",
+          "promptAfter": "がばれた。",
+          "answer": "秘密",
+          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
+          "meaning": "rahasia"
+        },
+        {
+          "id": "13-15-p3-4",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "授業の前に漢字の",
+          "promptAfter": "を覚えておく。",
+          "answer": "熟語",
+          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
+          "meaning": "kata majemuk kanji (jukugo)"
+        },
+        {
+          "id": "13-15-p3-5",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "あの",
+          "promptAfter": "は食べ物に難しい。",
+          "answer": "老人",
+          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
+          "meaning": "orang tua / lansia"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "label": "Bab 16",
+      "jpTitle": "第16課",
+      "sourceFile": "上級表記Iクイズ16.docx",
+      "questions": [
+        {
+          "id": "16-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "個人情報が",
+          "target": "漏れてしまった",
+          "promptAfter": "。",
+          "answer": "もれてしまった",
+          "acceptAnswers": ["もれてしまった", "もれて", "もれ"],
+          "meaning": "bocor (informasi)"
+        },
+        {
+          "id": "16-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "私はお金を",
+          "target": "盗まれた",
+          "promptAfter": "。",
+          "answer": "ぬすまれた",
+          "acceptAnswers": ["ぬすまれた", "ぬすまれ"],
+          "meaning": "dicuri"
+        },
+        {
+          "id": "16-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "私はサッカーをしていて足を",
+          "target": "骨折",
+          "promptAfter": "した。",
+          "answer": "こっせつ",
+          "acceptAnswers": ["こっせつ"],
+          "meaning": "patah tulang"
+        },
+        {
+          "id": "16-p1-4",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "この",
+          "target": "鍵",
+          "promptAfter": "を預かってくれ。",
+          "answer": "かぎ",
+          "acceptAnswers": ["かぎ"],
+          "meaning": "kunci"
+        },
+        {
+          "id": "16-p2-1",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "火事で家が",
+          "target": "もえる",
+          "promptAfter": "。",
+          "answer": "燃える",
+          "acceptAnswers": ["燃える", "燃"],
+          "meaning": "terbakar"
+        },
+        {
+          "id": "16-p2-2",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "この結果には",
+          "target": "いかん",
+          "promptAfter": "な点が多い。",
+          "answer": "遺憾",
+          "acceptAnswers": ["遺憾"],
+          "meaning": "disayangkan"
+        },
+        {
+          "id": "16-p2-3",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "彼女は花に",
+          "target": "なぐさめた",
+          "promptAfter": "。",
+          "answer": "慰めた",
+          "acceptAnswers": ["慰めた", "慰め", "慰"],
+          "meaning": "menghibur"
+        },
+        {
+          "id": "16-p2-4",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "彼は警察に道を",
+          "target": "たずねた",
+          "promptAfter": "。",
+          "answer": "尋ねた",
+          "acceptAnswers": ["尋ねた", "尋ね", "尋"],
+          "meaning": "bertanya"
+        },
+        {
+          "id": "16-p3-1",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "新しい会社を",
+          "promptAfter": "するつもりです。",
+          "answer": "創設",
+          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
+          "meaning": "mendirikan / membentuk"
+        },
+        {
+          "id": "16-p3-2",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "地震の",
+          "promptAfter": "は何もなかった。",
+          "answer": "被害",
+          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
+          "meaning": "kerusakan / korban"
+        },
+        {
+          "id": "16-p3-3",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "私の口座に１００ドルを",
+          "promptAfter": "んでください。",
+          "answer": "振り込",
+          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
+          "meaning": "mentransfer (uang)"
+        },
+        {
+          "id": "16-p3-4",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "",
+          "promptAfter": "に食品を置いておく。",
+          "answer": "冷蔵庫",
+          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
+          "meaning": "kulkas / lemari es"
+        },
+        {
+          "id": "16-p3-5",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "練習はどんなに",
+          "promptAfter": "しくても、できません。",
+          "answer": "厳",
+          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
+          "meaning": "keras / ketat (厳しい)"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "label": "Bab 17",
+      "jpTitle": "第17課",
+      "sourceFile": "上級表記Iクイズ17.docx",
+      "questions": [
+        {
+          "id": "17-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "あなたの食事にはビタミンを",
+          "target": "補った",
+          "promptAfter": "ほうがいい。",
+          "answer": "おぎなった",
+          "acceptAnswers": ["おぎなった", "おぎな"],
+          "meaning": "melengkapi / menambal kekurangan"
+        },
+        {
+          "id": "17-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "中国は",
+          "target": "旧暦",
+          "promptAfter": "にしたがって正月を祝います。",
+          "answer": "きゅうれき",
+          "acceptAnswers": ["きゅうれき"],
+          "meaning": "kalender lama / lunar"
+        },
+        {
+          "id": "17-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "この端午の",
+          "target": "節句",
+          "promptAfter": "と関係の深いしょうぶは、花は美しくないです。",
+          "answer": "せっく",
+          "acceptAnswers": ["せっく"],
+          "meaning": "perayaan musim tradisional (sekku)"
+        },
+        {
+          "id": "17-p1-4",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "",
+          "target": "睦月",
+          "promptAfter": "は現代では新暦の1月の別名として使われます。",
+          "answer": "むつき",
+          "acceptAnswers": ["むつき"],
+          "meaning": "Mutsuki (bulan 1 tradisional)"
+        },
+        {
+          "id": "17-p2-1",
+          "section": "問題２",
+          "type": "word_bank",
+          "promptBefore": "２０２４年度は",
+          "promptAfter": "です。",
+          "answer": "閏年",
+          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
+          "meaning": "tahun kabisat (うるうどし)"
+        },
+        {
+          "id": "17-p2-2",
+          "section": "問題２",
+          "type": "word_bank",
+          "promptBefore": "旧暦は",
+          "promptAfter": "という呼び名も使われていた。",
+          "answer": "太陰",
+          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
+          "meaning": "bulan (lunar)"
+        },
+        {
+          "id": "17-p2-3",
+          "section": "問題２",
+          "type": "word_bank",
+          "promptBefore": "テーブルに猫の",
+          "promptAfter": "がついている。",
+          "answer": "足跡",
+          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
+          "meaning": "jejak kaki"
+        },
+        {
+          "id": "17-p2-4",
+          "section": "問題２",
+          "type": "word_bank",
+          "promptBefore": "勉強中に",
+          "promptAfter": "をしないでくれ。",
+          "answer": "邪魔",
+          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
+          "meaning": "mengganggu"
+        },
+        {
+          "id": "17-p2-5",
+          "section": "問題２",
+          "type": "word_bank",
+          "promptBefore": "1872まで日本で使われていた歴は",
+          "promptAfter": "暦と呼ばれる暦でした。",
+          "answer": "太陰",
+          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
+          "meaning": "kalender lunar (太陰暦)"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "label": "Bab 18",
+      "jpTitle": "第18課",
+      "sourceFile": "上級表記Iクイズ18.docx",
+      "questions": [
+        {
+          "id": "18-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "鉄は有用な",
+          "target": "金属",
+          "promptAfter": "です。",
+          "answer": "きんぞく",
+          "acceptAnswers": ["きんぞく"],
+          "meaning": "logam"
+        },
+        {
+          "id": "18-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "ビール",
+          "target": "瓶",
+          "promptAfter": "はガラスでできている。",
+          "answer": "びん",
+          "acceptAnswers": ["びん"],
+          "meaning": "botol"
+        },
+        {
+          "id": "18-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "テーブルの上に古い",
+          "target": "鉛筆削り",
+          "promptAfter": "に目をとめた。",
+          "answer": "えんぴつけずり",
+          "acceptAnswers": ["えんぴつけずり"],
+          "meaning": "rautan pensil"
+        },
+        {
+          "id": "18-p2-1",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "金属部分はかなり",
+          "target": "さびついている",
+          "promptAfter": "。",
+          "answer": "錆びついている",
+          "acceptAnswers": ["錆びついている", "錆び", "錆"],
+          "meaning": "berkarat"
+        },
+        {
+          "id": "18-p2-2",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "車の",
+          "target": "いじ",
+          "promptAfter": "するのはお金がかかる。",
+          "answer": "維持",
+          "acceptAnswers": ["維持"],
+          "meaning": "pemeliharaan / perawatan"
+        },
+        {
+          "id": "18-p3-1",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "祖母は",
+          "promptAfter": "のように90歳まで生きると言ってました。",
+          "answer": "口癖",
+          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
+          "meaning": "kebiasaan bicara / ucapan favorit"
+        },
+        {
+          "id": "18-p3-2",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "このひとは暗いところで何か",
+          "promptAfter": "をしていた。",
+          "answer": "捜し物",
+          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
+          "meaning": "mencari barang hilang"
+        },
+        {
+          "id": "18-p3-3",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "",
+          "promptAfter": "を支払いください。",
+          "answer": "税金",
+          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
+          "meaning": "pajak"
+        },
+        {
+          "id": "18-p3-4",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "彼女は話す前に",
+          "promptAfter": "するくせがある。",
+          "answer": "咳払い",
+          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
+          "meaning": "berdeham"
+        },
+        {
+          "id": "18-p3-5",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "",
+          "promptAfter": "文庫は日本で最も歴史のある文庫本レベルです。",
+          "answer": "新潮",
+          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
+          "meaning": "Shinchō (penerbit Shincho Bunko)"
+        },
+        {
+          "id": "18-p3-6",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "夫には兄が二人います。つまり、私は三男の",
+          "promptAfter": "です。",
+          "answer": "嫁",
+          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
+          "meaning": "menantu perempuan / istri"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "label": "Bab 19",
+      "jpTitle": "第19課",
+      "sourceFile": "上級表記Iクイズ19.docx",
+      "questions": [
+        {
+          "id": "19-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "彼は想像力が",
+          "target": "豊か",
+          "promptAfter": "だ。",
+          "answer": "ゆたか",
+          "acceptAnswers": ["ゆたか"],
+          "meaning": "kaya / melimpah"
+        },
+        {
+          "id": "19-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "彼はその決定に異議を",
+          "target": "唱えた",
+          "promptAfter": "。",
+          "answer": "となえた",
+          "acceptAnswers": ["となえた", "となえ"],
+          "meaning": "menyuarakan / mengajukan (keberatan)"
+        },
+        {
+          "id": "19-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "彼の",
+          "target": "独創力",
+          "promptAfter": "はとても必要です。",
+          "answer": "どくそうりょく",
+          "acceptAnswers": ["どくそうりょく"],
+          "meaning": "daya cipta / orisinalitas"
+        },
+        {
+          "id": "19-p1-4",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "",
+          "target": "翌日",
+          "promptAfter": "は足が痛かった。",
+          "answer": "よくじつ",
+          "acceptAnswers": ["よくじつ"],
+          "meaning": "keesokan harinya"
+        },
+        {
+          "id": "19-p2-1",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "この問題は見かけほど",
+          "target": "たんじゅん",
+          "promptAfter": "ではない。",
+          "answer": "単純",
+          "acceptAnswers": ["単純"],
+          "meaning": "sederhana / simpel"
+        },
+        {
+          "id": "19-p2-2",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "妻を",
+          "target": "やしなう",
+          "promptAfter": "ことは夫の責任だ。",
+          "answer": "養う",
+          "acceptAnswers": ["養う", "養"],
+          "meaning": "menafkahi / memelihara"
+        },
+        {
+          "id": "19-p2-3",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "彼は６５歳でも",
+          "target": "かつやく",
+          "promptAfter": "している。",
+          "answer": "活躍",
+          "acceptAnswers": ["活躍"],
+          "meaning": "berperan aktif"
+        },
+        {
+          "id": "19-p3-1",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "このメールで月間報告書を",
+          "promptAfter": "しております。",
+          "answer": "添付",
+          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
+          "meaning": "melampirkan (email)"
+        },
+        {
+          "id": "19-p3-2",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "彼は",
+          "promptAfter": "成績で卒業した。",
+          "answer": "優秀",
+          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
+          "meaning": "unggul / berprestasi"
+        },
+        {
+          "id": "19-p3-3",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "華やかな世界を支える",
+          "promptAfter": "の人間の心の痛みを知っている。",
+          "answer": "下積み",
+          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
+          "meaning": "bekerja di balik layar / posisi bawah"
+        },
+        {
+          "id": "19-p3-4",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "塩は魚が腐るのを",
+          "promptAfter": "。",
+          "answer": "防ぐ",
+          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
+          "meaning": "mencegah"
+        },
+        {
+          "id": "19-p3-5",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "あの",
+          "promptAfter": "役者は大変かっこいい。",
+          "answer": "喜劇",
+          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
+          "meaning": "komedi"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "label": "Bab 20",
+      "jpTitle": "第20課",
+      "sourceFile": "上級表記Iクイズ20.docx",
+      "questions": [
+        {
+          "id": "20-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "これは",
+          "target": "邦楽",
+          "promptAfter": "に使われる楽器です。",
+          "answer": "ほうがく",
+          "acceptAnswers": ["ほうがく"],
+          "meaning": "musik tradisional Jepang"
+        },
+        {
+          "id": "20-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "",
+          "target": "尺八",
+          "promptAfter": "は日本の伝統的な楽器の一種です。",
+          "answer": "しゃくはち",
+          "acceptAnswers": ["しゃくはち"],
+          "meaning": "shakuhachi (seruling bambu)"
+        },
+        {
+          "id": "20-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "よく",
+          "target": "騒がしい",
+          "promptAfter": "部屋で働いたものでした。",
+          "answer": "さわがしい",
+          "acceptAnswers": ["さわがしい"],
+          "meaning": "berisik / gaduh"
+        },
+        {
+          "id": "20-p1-4",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "",
+          "target": "教授",
+          "promptAfter": "は日本語を話してる。",
+          "answer": "きょうじゅ",
+          "acceptAnswers": ["きょうじゅ"],
+          "meaning": "profesor"
+        },
+        {
+          "id": "20-p2-1",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "持って生まれたる",
+          "target": "とくしゅ",
+          "promptAfter": "の才能なき者は幸いです",
+          "answer": "特殊",
+          "acceptAnswers": ["特殊"],
+          "meaning": "khusus / istimewa"
+        },
+        {
+          "id": "20-p2-2",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "クリストファー遥盟・ブレイズデルさんは楽器の",
+          "target": "そうしゃ",
+          "promptAfter": "です。",
+          "answer": "奏者",
+          "acceptAnswers": ["奏者"],
+          "meaning": "pemain alat musik"
+        },
+        {
+          "id": "20-p2-3",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "この薬は本来",
+          "target": "どく",
+          "promptAfter": "である。",
+          "answer": "毒",
+          "acceptAnswers": ["毒"],
+          "meaning": "racun"
+        },
+        {
+          "id": "20-p2-4",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "ときどき",
+          "target": "こきょう",
+          "promptAfter": "の夢を見た。",
+          "answer": "故郷",
+          "acceptAnswers": ["故郷"],
+          "meaning": "kampung halaman"
+        },
+        {
+          "id": "20-p3-1",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "いつものように",
+          "promptAfter": "した。",
+          "answer": "遅刻",
+          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
+          "meaning": "terlambat"
+        },
+        {
+          "id": "20-p3-2",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "体に",
+          "promptAfter": "痛みを覚えた。",
+          "answer": "激しい",
+          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
+          "meaning": "hebat / dahsyat (rasa sakit)"
+        },
+        {
+          "id": "20-p3-3",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "次から次へと",
+          "promptAfter": "なことがある。",
+          "answer": "厄介",
+          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
+          "meaning": "merepotkan"
+        },
+        {
+          "id": "20-p3-4",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "",
+          "promptAfter": "が確かに治るとは私は申しません。",
+          "answer": "患者",
+          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
+          "meaning": "pasien"
+        },
+        {
+          "id": "20-p3-5",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "この説明はテープに",
+          "promptAfter": "した。",
+          "answer": "録音",
+          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
+          "meaning": "rekam suara"
+        }
+      ]
+    },
+    {
+      "id": "21-22",
+      "label": "Bab 21-22",
+      "jpTitle": "第21-22課",
+      "sourceFile": "上級表記Iクイズ21-22.docx",
+      "questions": [
+        {
+          "id": "21-22-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "母は私を",
+          "target": "誇り",
+          "promptAfter": "に思うとよく言った。",
+          "answer": "ほこり",
+          "acceptAnswers": ["ほこり"],
+          "meaning": "kebanggaan"
+        },
+        {
+          "id": "21-22-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "この",
+          "target": "銘柄",
+          "promptAfter": "は一番だと思う。",
+          "answer": "めいがら",
+          "acceptAnswers": ["めいがら"],
+          "meaning": "merek / brand"
+        },
+        {
+          "id": "21-22-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "アラビアは石油が",
+          "target": "豊富",
+          "promptAfter": "だ。",
+          "answer": "ほうふ",
+          "acceptAnswers": ["ほうふ"],
+          "meaning": "melimpah / kaya (sumber daya)"
+        },
+        {
+          "id": "21-22-p1-4",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "日本語能力は最近",
+          "target": "著しく",
+          "promptAfter": "進歩した。",
+          "answer": "いちじるしく",
+          "acceptAnswers": ["いちじるしく", "いちじるしい"],
+          "meaning": "secara mencolok / signifikan"
+        },
+        {
+          "id": "21-22-p1-5",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "この町は川で",
+          "target": "隔て",
+          "promptAfter": "ている。",
+          "answer": "へだて",
+          "acceptAnswers": ["へだて", "へだてて"],
+          "meaning": "memisahkan / membatasi"
+        },
+        {
+          "id": "21-22-p2-1",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "人を外見で",
+          "target": "はんだん",
+          "promptAfter": "すべきではない。",
+          "answer": "判断",
+          "acceptAnswers": ["判断"],
+          "meaning": "penilaian / menilai"
+        },
+        {
+          "id": "21-22-p2-2",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "無くしたお金を",
+          "target": "なげいて",
+          "promptAfter": "も無駄だ。",
+          "answer": "嘆いて",
+          "acceptAnswers": ["嘆いて", "嘆"],
+          "meaning": "meratapi / mengeluh"
+        },
+        {
+          "id": "21-22-p2-3",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "もとよりそんなことは",
+          "target": "しょうち",
+          "promptAfter": "の上だ。",
+          "answer": "承知",
+          "acceptAnswers": ["承知"],
+          "meaning": "mengetahui / mengerti"
+        },
+        {
+          "id": "21-22-p2-4",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "テレビを見ることは時間の",
+          "target": "むだづかい",
+          "promptAfter": "と思う。",
+          "answer": "無駄遣い",
+          "acceptAnswers": ["無駄遣い", "無駄使い"],
+          "meaning": "pemborosan (waktu)"
+        },
+        {
+          "id": "21-22-p3-1",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "彼は",
+          "promptAfter": "だが、幸せだ。",
+          "answer": "貧乏",
+          "wordBank": ["貧乏", "縛ばり", "唱え", "鑑賞"],
+          "meaning": "miskin"
+        },
+        {
+          "id": "21-22-p3-2",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "逃げられないように彼をきつく",
+          "promptAfter": "ました。",
+          "answer": "縛ばり",
+          "wordBank": ["貧乏", "縛ばり", "唱え", "鑑賞"],
+          "meaning": "mengikat"
+        },
+        {
+          "id": "21-22-p3-3",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "山田さんはその計画に反対を",
+          "promptAfter": "ました。",
+          "answer": "唱え",
+          "wordBank": ["貧乏", "縛ばり", "唱え", "鑑賞"],
+          "meaning": "menyuarakan (penolakan)"
+        },
+        {
+          "id": "21-22-p3-4",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "彼女は音楽を",
+          "promptAfter": "できるようになりたいです。",
+          "answer": "鑑賞",
+          "wordBank": ["貧乏", "縛ばり", "唱え", "鑑賞"],
+          "meaning": "mengapresiasi / menikmati (seni/musik)"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "label": "Bab 23",
+      "jpTitle": "第23課",
+      "sourceFile": "上級表記Iクイズ23.docx",
+      "questions": [
+        {
+          "id": "23-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "「コモンズの",
+          "target": "悲劇",
+          "promptAfter": "」という有名な言葉がある。",
+          "answer": "ひげき",
+          "acceptAnswers": ["ひげき"],
+          "meaning": "tragedi"
+        },
+        {
+          "id": "23-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "これで彼女も",
+          "target": "懲りる",
+          "promptAfter": "だろう。",
+          "answer": "こりる",
+          "acceptAnswers": ["こりる", "こり"],
+          "meaning": "kapok / jera"
+        },
+        {
+          "id": "23-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "人間が",
+          "target": "農耕",
+          "promptAfter": "を開始して１万年間いろいろな失敗してる。",
+          "answer": "のうこう",
+          "acceptAnswers": ["のうこう"],
+          "meaning": "pertanian / bercocok tanam"
+        },
+        {
+          "id": "23-p1-4",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "私は昨日、",
+          "target": "酸性雨",
+          "promptAfter": "についての記事を読んだ。",
+          "answer": "さんせいう",
+          "acceptAnswers": ["さんせいう"],
+          "meaning": "hujan asam"
+        },
+        {
+          "id": "23-p2-1",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "",
+          "target": "りょうし",
+          "promptAfter": "は釣り上げた魚の大きさをおおげさにいった。",
+          "answer": "漁師",
+          "acceptAnswers": ["漁師", "猟師"],
+          "meaning": "nelayan"
+        },
+        {
+          "id": "23-p2-2",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "その森の動物達は",
+          "target": "ぜつめつ",
+          "promptAfter": "した。",
+          "answer": "絶滅",
+          "acceptAnswers": ["絶滅"],
+          "meaning": "punah"
+        },
+        {
+          "id": "23-p2-3",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "その男が私の財布を",
+          "target": "うばった",
+          "promptAfter": "。",
+          "answer": "奪った",
+          "acceptAnswers": ["奪った", "奪"],
+          "meaning": "merampas / merebut"
+        },
+        {
+          "id": "23-p2-4",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "彼は金使いが",
+          "target": "あらい",
+          "promptAfter": "。",
+          "answer": "荒い",
+          "acceptAnswers": ["荒い", "粗い", "荒"],
+          "meaning": "boros / kasar"
+        },
+        {
+          "id": "23-p3-1",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "共有地には",
+          "promptAfter": "があって、誰でも羊を飼える。",
+          "answer": "牧草",
+          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
+          "meaning": "rumput ternak / padang rumput"
+        },
+        {
+          "id": "23-p3-2",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "降っても",
+          "promptAfter": "っても明日は出発します。",
+          "answer": "照",
+          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
+          "meaning": "cerah / bersinar (照っても)"
+        },
+        {
+          "id": "23-p3-3",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "この",
+          "promptAfter": "の答えを考えつきますか。",
+          "answer": "謎",
+          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
+          "meaning": "teka-teki / misteri"
+        },
+        {
+          "id": "23-p3-4",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "ローマは古代",
+          "promptAfter": "で有名だ。",
+          "answer": "建築",
+          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
+          "meaning": "arsitektur / bangunan"
+        },
+        {
+          "id": "23-p3-5",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "バイソン（アメリカ野牛）は、広大な地域に",
+          "promptAfter": "んでいた。",
+          "answer": "棲",
+          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
+          "meaning": "mendiami / tinggal (棲んでいた)"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "label": "Bab 24",
+      "jpTitle": "第24課",
+      "sourceFile": "上級表記Iクイズ24.docx",
+      "questions": [
+        {
+          "id": "24-p1-1",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "",
+          "target": "随筆",
+          "promptAfter": "を書き始めます。",
+          "answer": "ずいひつ",
+          "acceptAnswers": ["ずいひつ"],
+          "meaning": "esai"
+        },
+        {
+          "id": "24-p1-2",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "",
+          "target": "人跡絶えた",
+          "promptAfter": "山岡に住みます。",
+          "answer": "じんせきたえた",
+          "acceptAnswers": ["じんせきたえた"],
+          "meaning": "terpencil / tak terjamah manusia"
+        },
+        {
+          "id": "24-p1-3",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "彼は旅行会社に",
+          "target": "就職",
+          "promptAfter": "した。",
+          "answer": "しゅうしょく",
+          "acceptAnswers": ["しゅうしょく"],
+          "meaning": "mulai bekerja / mendapat pekerjaan"
+        },
+        {
+          "id": "24-p1-4",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "昨日",
+          "target": "福島",
+          "promptAfter": "に着いたんです。",
+          "answer": "ふくしま",
+          "acceptAnswers": ["ふくしま"],
+          "meaning": "Fukushima"
+        },
+        {
+          "id": "24-p1-5",
+          "section": "問題１",
+          "type": "kanji_to_hiragana",
+          "promptBefore": "あの人は大通りに店を",
+          "target": "構えて",
+          "promptAfter": "いる。",
+          "answer": "かまえて",
+          "acceptAnswers": ["かまえて", "かまえ"],
+          "meaning": "membuka / mendirikan (toko)"
+        },
+        {
+          "id": "24-p2-1",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "１００万円",
+          "target": "かくとく",
+          "promptAfter": "したら、どうするんですか。",
+          "answer": "獲得",
+          "acceptAnswers": ["獲得"],
+          "meaning": "memperoleh / memenangkan"
+        },
+        {
+          "id": "24-p2-2",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "今朝見たニュースに",
+          "target": "しょうげき",
+          "promptAfter": "を受けた。",
+          "answer": "衝撃",
+          "acceptAnswers": ["衝撃"],
+          "meaning": "kejutan / guncangan"
+        },
+        {
+          "id": "24-p2-3",
+          "section": "問題２",
+          "type": "hiragana_to_kanji",
+          "promptBefore": "それから長い",
+          "target": "ちんもく",
+          "promptAfter": "が続いた。",
+          "answer": "沈黙",
+          "acceptAnswers": ["沈黙"],
+          "meaning": "keheningan / diam"
+        },
+        {
+          "id": "24-p3-1",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "教会の",
+          "promptAfter": "が鳴っている。",
+          "answer": "鐘",
+          "wordBank": ["鐘", "網", "蝶"],
+          "meaning": "lonceng"
+        },
+        {
+          "id": "24-p3-2",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "",
+          "promptAfter": "にかかったものは何でも魚だ。",
+          "answer": "網",
+          "wordBank": ["鐘", "網", "蝶"],
+          "meaning": "jaring / jala"
+        },
+        {
+          "id": "24-p3-3",
+          "section": "問題３",
+          "type": "word_bank",
+          "promptBefore": "美しい",
+          "promptAfter": "をつかまえた。",
+          "answer": "蝶",
+          "wordBank": ["鐘", "網", "蝶"],
+          "meaning": "kupu-kupu"
+        }
+      ]
+    }
+  ]
+}
