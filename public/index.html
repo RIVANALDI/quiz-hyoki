@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#3b5bfd" />
   <title>上級表記 I クイズ — Bab 13–24</title>
-  <link rel="manifest" href="manifest.json?v=9" />
+  <link rel="manifest" href="manifest.json?v=10" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="topbar">
@@ -54,6 +54,7 @@
             <span class="badge" id="qProgressText">1 / 10</span>
             <span class="badge hidden" id="qTimerBadge">00:00</span>
             <button type="button" class="btn btn-sm" id="furiganaToggleBtn">あ Furigana: OFF</button>
+            <button type="button" class="btn btn-sm" id="openReviewBookBtn">📖 Pembahasan (0)</button>
             <button class="btn btn-sm" id="quitQuizBtn">Keluar</button>
           </div>
         </div>
@@ -95,11 +96,23 @@
           <button class="btn" id="backHomeBtn">Kembali ke Pilihan Bab</button>
         </div>
       </div>
+
+      <!-- Dedicated Answered Review / Pembahasan Page (Full Furigana) -->
+      <div id="reviewBookView" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">📖 Pembahasan Soal Terjawab</h2>
+            <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">Menampilkan semua soal yang sudah diperiksa beserta jawaban dan furigana lengkap.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="backToQuizFromReviewBtn">← Kembali ke Kuis</button>
+        </div>
+        <div id="reviewBookList"></div>
+      </div>
     </section>
   </main>
 
-  <script src="romaji.js?v=9"></script>
-  <script src="furigana.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="romaji.js?v=10"></script>
+  <script src="furigana.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
