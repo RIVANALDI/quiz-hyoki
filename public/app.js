@@ -751,7 +751,7 @@
         ctx.save();
         ctx.scale(scale, scale);
         ctx.strokeStyle = '#111827';
-        ctx.lineWidth = 5.5;
+        ctx.lineWidth = 4.2;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         for (let i = 0; i < doneCount; i++) {
