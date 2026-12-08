@@ -8,6 +8,7 @@
     mode: 'practice', // 'practice' | 'exam'
     chapterScope: 'all', // 'all' or chapter.id
     shuffle: false,
+    showFurigana: false,
     questions: [],
     currentIndex: 0,
     answers: {}, // qId -> { value, method, drawingDataUrl, selfVerified, checked, isCorrect }
@@ -184,6 +185,13 @@
     $('setupView').classList.remove('hidden');
   });
 
+  $('furiganaToggleBtn').addEventListener('click', () => {
+    state.showFurigana = !state.showFurigana;
+    $('furiganaToggleBtn').textContent = state.showFurigana ? 'あ Furigana: ON' : 'あ Furigana: OFF';
+    $('furiganaToggleBtn').classList.toggle('btn-furigana-on', state.showFurigana);
+    renderCurrentQuestion();
+  });
+
   function getAnswerRecord(qId) {
     if (!state.answers[qId]) {
       state.answers[qId] = {
@@ -334,17 +342,20 @@
     $('qProgressText').textContent = `${state.currentIndex + 1} / ${total}`;
     $('qProgressFill').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
 
-    // Instruction & Sentence
+    // Instruction & Sentence (Furigana only on surrounding context, never on target/blank)
+    const beforeHtml = window.renderWithFurigana(q.promptBefore, state.showFurigana);
+    const afterHtml = window.renderWithFurigana(q.promptAfter, state.showFurigana);
+
     if (q.type === 'kanji_to_hiragana') {
       $('qInstruction').textContent = 'Tuliskan cara baca (hiragana) dari kata yang bergaris bawah:';
-      $('qSentence').innerHTML = `${escapeHtml(q.promptBefore)}<span class="target-underline">${escapeHtml(q.target)}</span>${escapeHtml(q.promptAfter)}`;
+      $('qSentence').innerHTML = `${beforeHtml}<span class="target-underline">${escapeHtml(q.target)}</span>${afterHtml}`;
     } else if (q.type === 'hiragana_to_kanji') {
       $('qInstruction').textContent = 'Tuliskan Kanji yang tepat untuk kata hiragana yang bergaris bawah:';
-      $('qSentence').innerHTML = `${escapeHtml(q.promptBefore)}<span class="target-underline">${escapeHtml(q.target)}</span>${escapeHtml(q.promptAfter)}`;
+      $('qSentence').innerHTML = `${beforeHtml}<span class="target-underline">${escapeHtml(q.target)}</span>${afterHtml}`;
     } else {
       $('qInstruction').textContent = 'Klik atau seret (drag-and-drop) kata yang tepat dari bank kata ke dalam kotak kosong:';
       const filledText = rec.value ? escapeHtml(rec.value) : '　　　';
-      $('qSentence').innerHTML = `${escapeHtml(q.promptBefore)}<span id="blankSlot" class="blank-slot ${rec.value ? 'filled' : ''}" title="Klik untuk kosongkan">${filledText}</span>${escapeHtml(q.promptAfter)}`;
+      $('qSentence').innerHTML = `${beforeHtml}<span id="blankSlot" class="blank-slot ${rec.value ? 'filled' : ''}" title="Klik untuk kosongkan">${filledText}</span>${afterHtml}`;
     }
 
     renderAnswerArea(q, rec);
