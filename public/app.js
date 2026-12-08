@@ -474,6 +474,7 @@
         input.addEventListener('keydown', (e) => {
           if (e.key !== 'Enter') return;
           e.preventDefault();
+          e.stopPropagation();
           if (!rec.checked) {
             $('checkPracticeBtn').click();
           } else if (state.currentIndex < state.questions.length - 1) {
