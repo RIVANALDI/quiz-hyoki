@@ -685,13 +685,14 @@
     }
 
     const S = 320;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const scale = S / 109;
 
     const locked = Boolean(rec.checked);
     pane.innerHTML = `
       <div class="kanji-written-bar jp" id="kanjiWrittenBar"></div>
       <div class="canvas-wrap">
-        <canvas id="kanjiCanvas" class="draw-canvas" width="${S}" height="${S}"></canvas>
+        <canvas id="kanjiCanvas" class="draw-canvas" width="${S * dpr}" height="${S * dpr}" style="width:${S}px; height:${S}px;"></canvas>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn btn-sm" id="canvasHintBtn" ${locked ? 'disabled' : ''}>? Petunjuk Goresan</button>
           <button type="button" class="btn btn-sm" id="canvasUndoCharBtn" ${locked ? 'disabled' : ''}>⌫ Hapus 1 Huruf</button>
@@ -723,6 +724,7 @@
     }
 
     function drawAll() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, S, S);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, S, S);
