@@ -444,8 +444,12 @@
           const ansHtml = window.renderFullFurigana(item.answer, state.showFurigana);
           fbHtml = `<div class="feedback ${ok ? 'correct' : 'wrong'}" style="margin-top:8px; padding:8px 12px;">
             ${ok
-              ? `<strong>✓ Benar!</strong> <span class="jp">${ansHtml}</span> — <em>${escapeHtml(item.meaning)}</em>`
-              : `<strong>✗ Belum tepat.</strong> Kunci: <strong class="jp">${ansHtml}</strong> — <em>${escapeHtml(item.meaning)}</em>`}
+              ? `<strong>✓ Benar!</strong> <span class="jp">${ansHtml}</span>`
+              : `<strong>✗ Belum tepat.</strong> Kunci: <strong class="jp">${ansHtml}</strong>`}
+            <div style="font-size:13px; margin-top:4px;">
+              <strong>Arti Jawaban:</strong> ${escapeHtml(item.meaning)}<br />
+              ${item.sentenceMeaning ? `<strong>Arti Kalimat:</strong> <em>${escapeHtml(item.sentenceMeaning)}</em>` : ''}
+            </div>
           </div>`;
         }
         return `
@@ -1018,9 +1022,17 @@
     rec.isCorrect = ok;
     fb.classList.add(ok ? 'correct' : 'wrong');
     const ansHtml = window.renderFullFurigana(q.answer, state.showFurigana);
-    fb.innerHTML = ok
-      ? `<strong>✓ Benar!</strong> Jawaban: <span class="jp">${ansHtml}</span> — <em>${escapeHtml(q.meaning)}</em>`
-      : `<strong>✗ Belum tepat.</strong> Kunci jawaban: <span class="jp" style="font-size:17px;">${ansHtml}</span> — <em>${escapeHtml(q.meaning)}</em>`;
+    fb.innerHTML = `
+      <div>
+        ${ok
+          ? `<strong>✓ Benar!</strong> Jawaban: <span class="jp">${ansHtml}</span>`
+          : `<strong>✗ Belum tepat.</strong> Kunci jawaban: <span class="jp" style="font-size:17px;">${ansHtml}</span>`}
+      </div>
+      <div style="font-size:13.5px; margin-top:4px;">
+        <strong>Arti Jawaban:</strong> ${escapeHtml(q.meaning)}<br />
+        ${q.sentenceMeaning ? `<strong>Arti Kalimat:</strong> <em>${escapeHtml(q.sentenceMeaning)}</em>` : ''}
+      </div>
+    `;
   }
 
   function renderNavButtons() {
@@ -1125,6 +1137,7 @@
         userAnswer: rec.value || '',
         correctAnswer: q.answer,
         meaning: q.meaning,
+        sentenceMeaning: q.sentenceMeaning || '',
         isCorrect: evaluateAnswer(q, rec),
         drawingDataUrl: rec.drawingDataUrl || ''
       });
@@ -1286,6 +1299,7 @@
         drawingDataUrl: rec.drawingDataUrl || '',
         correctAnswer: q.answer,
         meaning: q.meaning,
+        sentenceMeaning: q.sentenceMeaning || '',
         isCorrect
       };
     });
@@ -1309,10 +1323,11 @@
     $('resultReviewList').innerHTML = reviewItems.map((item, idx) => `
       <div class="feedback ${item.isCorrect ? 'correct' : 'wrong'}" style="margin-bottom:10px;">
         <div><strong>#${idx + 1} (${escapeHtml(item.chapterId)})</strong> — <span class="jp" style="line-height:2.0;">${window.renderFullFurigana(item.prompt, true)}</span></div>
-        <div style="margin-top:4px;">
+        <div style="margin-top:4px; line-height:1.6;">
           Jawaban Anda: <strong class="jp">${window.renderFullFurigana(item.userAnswer || '(kosong)', true)}</strong> ·
-          Kunci: <strong class="jp">${window.renderFullFurigana(item.correctAnswer, true)}</strong>
-          <em>(${escapeHtml(item.meaning)})</em>
+          Kunci: <strong class="jp">${window.renderFullFurigana(item.correctAnswer, true)}</strong><br />
+          <strong>Arti Jawaban:</strong> ${escapeHtml(item.meaning)}<br />
+          ${item.sentenceMeaning ? `<strong>Arti Kalimat:</strong> <em>${escapeHtml(item.sentenceMeaning)}</em>` : ''}
         </div>
         ${item.drawingDataUrl ? `<img class="drawing-preview" src="${item.drawingDataUrl}" alt="Tulisan tangan" />` : ''}
       </div>
