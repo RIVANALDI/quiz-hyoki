@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#3b5bfd" />
   <title>上級表記 I クイズ — Bab 13–24</title>
-  <link rel="manifest" href="manifest.json?v=11" />
+  <link rel="manifest" href="manifest.json?v=12" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="topbar">
@@ -21,7 +21,7 @@
       </div>
 
       <div class="nav-actions">
-        <button type="button" class="btn" id="openReviewBookBtn">📖 Pembahasan (0)</button>
+        <button type="button" class="btn" id="openReviewBookBtn">📖 Pembahasan</button>
       </div>
     </div>
   </header>
@@ -100,22 +100,23 @@
         </div>
       </div>
 
-      <!-- Dedicated Answered Review / Pembahasan Page (Full Furigana) -->
+      <!-- Dedicated Full Pembahasan Page (All Chapters, Full Furigana) -->
       <div id="reviewBookView" class="card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
-            <h2 style="margin:0;">📖 Pembahasan Soal Terjawab</h2>
-            <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">Menampilkan semua soal yang sudah diperiksa beserta jawaban dan furigana lengkap.</p>
+            <h2 style="margin:0;">📖 Pembahasan Lengkap (Bab 13–24)</h2>
+            <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">Semua soal, jawaban, arti/penjelasan, dan furigana lengkap dibagi per bab dalam 1 halaman.</p>
           </div>
-          <button type="button" class="btn btn-primary" id="backToQuizFromReviewBtn">← Kembali ke Kuis</button>
+          <button type="button" class="btn btn-primary" id="backToQuizFromReviewBtn">← Kembali</button>
         </div>
+        <div id="reviewChapterNav" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;"></div>
         <div id="reviewBookList"></div>
       </div>
     </section>
   </main>
 
-  <script src="romaji.js?v=11"></script>
-  <script src="furigana.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="romaji.js?v=12"></script>
+  <script src="furigana.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

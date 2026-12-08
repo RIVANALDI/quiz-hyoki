@@ -1132,45 +1132,57 @@
   }
 
   function updateReviewBookCount() {
-    const count = loadReviewHistory().length;
-    $('openReviewBookBtn').textContent = `📖 Pembahasan (${count})`;
+    $('openReviewBookBtn').textContent = '📖 Pembahasan';
   }
 
   let returnTargetView = 'setupView';
 
   function renderReviewBook() {
-    const items = loadReviewHistory();
-    const listEl = $('reviewBookList');
-    if (items.length === 0) {
-      listEl.innerHTML = '<div class="feedback info">Belum ada soal yang diperiksa. Kerjakan soal lalu klik <strong>Periksa Jawaban</strong> untuk melihat pembahasannya di sini.</div>';
-      return;
-    }
+    if (!quizData) return;
+    const historyMap = new Map(loadReviewHistory().map((item) => [item.id, item]));
 
-    listEl.innerHTML = items.map((item, idx) => {
-      const bHtml = window.renderFullFurigana(item.promptBefore, true);
-      const tHtml = item.isBlank
-        ? `<span class="target-underline">${window.renderFullFurigana(item.correctAnswer, true)}</span>`
-        : `<span class="target-underline">${window.renderFullFurigana(item.target, true)}</span>`;
-      const aHtml = window.renderFullFurigana(item.promptAfter, true);
-      const userAnsHtml = window.renderFullFurigana(item.userAnswer || '(kosong)', true);
-      const correctAnsHtml = window.renderFullFurigana(item.correctAnswer, true);
+    $('reviewChapterNav').innerHTML = quizData.chapters.map((ch) =>
+      `<a href="#rev-${escapeHtml(ch.id)}" class="btn btn-sm">${escapeHtml(ch.label)}</a>`
+    ).join('');
+
+    $('reviewBookList').innerHTML = quizData.chapters.map((ch) => {
+      const questionsHtml = ch.questions.map((q, idx) => {
+        const bHtml = window.renderFullFurigana(q.promptBefore, true);
+        const isBlank = q.type === 'word_bank';
+        const tHtml = isBlank
+          ? `<span class="target-underline">${window.renderFullFurigana(q.answer, true)}</span>`
+          : `<span class="target-underline">${window.renderFullFurigana(q.target, true)}</span>`;
+        const aHtml = window.renderFullFurigana(q.promptAfter, true);
+        const ansHtml = window.renderFullFurigana(q.answer, true);
+        const hist = historyMap.get(q.id);
+        const userBadge = hist
+          ? `<span class="badge" style="margin-left:6px; background:${hist.isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${hist.isCorrect ? 'var(--success)' : 'var(--danger)'};">
+              ${hist.isCorrect ? '✓ Jawaban Anda Benar' : '✗ Jawaban Anda: ' + escapeHtml(hist.userAnswer || '(kosong)')}
+            </span>`
+          : '';
+
+        return `
+          <div style="padding:12px 14px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; background:var(--surface);">
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">
+              <strong>${idx + 1}. ${escapeHtml(q.section)}</strong>${userBadge}
+            </div>
+            <div class="jp" style="font-size:19px; line-height:2.05; margin-bottom:6px;">
+              ${bHtml}${tHtml}${aHtml}
+            </div>
+            <div style="font-size:14px;">
+              Jawaban: <strong class="jp" style="color:var(--primary);">${ansHtml}</strong>
+              · Arti / Penjelasan: <em>${escapeHtml(q.meaning)}</em>
+            </div>
+          </div>
+        `;
+      }).join('');
 
       return `
-        <div class="feedback ${item.isCorrect ? 'correct' : 'wrong'}" style="margin-bottom:12px;">
-          <div style="font-size:12px; opacity:0.85; margin-bottom:4px;">
-            <strong>#${idx + 1} · ${escapeHtml(item.chapterLabel)} · ${escapeHtml(item.section)}</strong>
-            ${item.isCorrect ? ' — ✓ Benar' : ' — ✗ Belum tepat'}
-          </div>
-          <div class="jp" style="font-size:19px; line-height:2.0; margin-bottom:6px;">
-            ${bHtml}${tHtml}${aHtml}
-          </div>
-          <div style="font-size:14px;">
-            Jawaban Anda: <strong class="jp">${userAnsHtml}</strong> ·
-            Kunci: <strong class="jp">${correctAnsHtml}</strong>
-            <br />
-            Arti / Penjelasan: <em>${escapeHtml(item.meaning)}</em>
-          </div>
-          ${item.drawingDataUrl ? `<img class="drawing-preview" src="${item.drawingDataUrl}" alt="Tulisan tangan" />` : ''}
+        <div id="rev-${escapeHtml(ch.id)}" style="margin-bottom:24px;">
+          <h3 style="margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--primary-soft); color:var(--primary);">
+            ${escapeHtml(ch.label)} (${escapeHtml(ch.jpTitle)}) — ${ch.questions.length} Soal
+          </h3>
+          ${questionsHtml}
         </div>
       `;
     }).join('');
