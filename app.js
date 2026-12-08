@@ -72,7 +72,7 @@
 
   // Brand Home button with confirmation warning
   $('brandHomeBtn').addEventListener('click', () => {
-    const inQuiz = !$('runnerView').classList.contains('hidden');
+    const inQuiz = !$('runnerView').classList.contains('hidden') || !$('reviewBookView').classList.contains('hidden');
     const msg = inQuiz
       ? 'Apakah Anda yakin ingin kembali ke Home? Progres kuis saat ini akan dibatalkan.'
       : 'Apakah Anda ingin kembali ke halaman utama (Home)?';
@@ -81,6 +81,7 @@
     clearInterval(state.timerInterval);
     $('runnerView').classList.add('hidden');
     $('resultView').classList.add('hidden');
+    $('reviewBookView').classList.add('hidden');
     $('setupView').classList.remove('hidden');
   });
 
@@ -174,7 +175,9 @@
 
     $('setupView').classList.add('hidden');
     $('resultView').classList.add('hidden');
+    $('reviewBookView').classList.add('hidden');
     $('runnerView').classList.remove('hidden');
+    updateReviewBookCount();
     renderCurrentQuestion();
   });
 
@@ -369,51 +372,50 @@
     const area = $('qAnswerArea');
 
     if (q.type === 'kanji_to_hiragana') {
+      const locked = Boolean(rec.checked);
       area.innerHTML = `
         <div class="field" style="max-width:440px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <label for="hiraganaInput" style="margin:0;">Jawaban Hiragana</label>
+            <label for="hiraganaInput" style="margin:0;">Jawaban Hiragana ${locked ? '<span style="color:var(--muted);">(Terkunci)</span>' : ''}</label>
             <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer;">
-              <input type="checkbox" id="autoRomajiCheck" checked />
+              <input type="checkbox" id="autoRomajiCheck" checked ${locked ? 'disabled' : ''} />
               Auto Romaji → Hiragana
             </label>
           </div>
           <input id="hiraganaInput" class="input jp" type="text" autocomplete="off"
             placeholder="Ketik romaji (mis. nihon) atau hiragana..."
-            value="${escapeHtml(rec.value)}" style="font-size:18px;" />
+            value="${escapeHtml(rec.value)}" style="font-size:18px;" ${locked ? 'disabled' : ''} />
         </div>
       `;
       const input = $('hiraganaInput');
       const autoCheck = $('autoRomajiCheck');
-      input.addEventListener('input', () => {
-        if (autoCheck.checked) {
-          const converted = window.romajiToHiragana(input.value, false);
-          if (converted !== input.value) {
-            input.value = converted;
+      if (!locked) {
+        input.addEventListener('input', () => {
+          if (autoCheck.checked) {
+            const converted = window.romajiToHiragana(input.value, false);
+            if (converted !== input.value) {
+              input.value = converted;
+            }
           }
-        }
-        rec.value = input.value;
-        rec.checked = false;
-        renderDots();
-      });
-      input.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter') return;
-        e.preventDefault();
-        if (state.mode === 'practice') {
+          rec.value = input.value;
+          renderDots();
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          e.preventDefault();
           if (!rec.checked) {
             $('checkPracticeBtn').click();
           } else if (state.currentIndex < state.questions.length - 1) {
             $('nextQBtn').click();
           }
-        } else if (state.currentIndex < state.questions.length - 1) {
-          $('nextQBtn').click();
-        }
-      });
-      setTimeout(() => input.focus(), 30);
+        });
+        setTimeout(() => input.focus(), 30);
+      }
       return;
     }
 
     if (q.type === 'word_bank_group') {
+      const locked = Boolean(rec.checked);
       const usedWords = new Set(
         q.items.map((item) => getAnswerRecord(item.id).value).filter(Boolean)
       );
@@ -425,7 +427,7 @@
       const bankHtml = (q.wordBank || []).map((word) => {
         const usedCls = usedWords.has(word) ? 'used' : '';
         const wordHtml = window.renderFullFurigana(word, state.showFurigana);
-        return `<button type="button" class="word-chip jp ${usedCls}" draggable="true" data-word="${escapeHtml(word)}">${wordHtml}</button>`;
+        return `<button type="button" class="word-chip jp ${usedCls}" ${locked ? 'disabled' : 'draggable="true"'} data-word="${escapeHtml(word)}">${wordHtml}</button>`;
       }).join('');
 
       const rowsHtml = q.items.map((item, idx) => {
@@ -433,9 +435,9 @@
         const bHtml = window.renderWithFurigana(item.promptBefore, state.showFurigana);
         const aHtml = window.renderWithFurigana(item.promptAfter, state.showFurigana);
         const filled = itemRec.value ? window.renderFullFurigana(itemRec.value, state.showFurigana) : '　　　';
-        const activeSlotCls = rec.activeItemId === item.id ? 'active-slot' : '';
+        const activeSlotCls = !locked && rec.activeItemId === item.id ? 'active-slot' : '';
         let fbHtml = '';
-        if (rec.checked) {
+        if (locked) {
           const ok = evaluateAnswer(item, itemRec);
           itemRec.isCorrect = ok;
           const ansHtml = window.renderFullFurigana(item.answer, state.showFurigana);
@@ -449,7 +451,7 @@
           <div class="wb-row">
             <div class="wb-row-sentence jp">
               <strong style="font-size:14px; color:var(--muted); margin-right:6px;">${idx + 1}.</strong>
-              ${bHtml}<span class="blank-slot ${itemRec.value ? 'filled' : ''} ${activeSlotCls}" data-item-id="${escapeHtml(item.id)}" title="Klik untuk pilih atau kosongkan">${filled}</span>${aHtml}
+              ${bHtml}<span class="blank-slot ${itemRec.value ? 'filled' : ''} ${activeSlotCls}" data-item-id="${escapeHtml(item.id)}" title="${locked ? 'Terkunci' : 'Klik untuk pilih atau kosongkan'}">${filled}</span>${aHtml}
             </div>
             ${fbHtml}
           </div>
@@ -457,58 +459,57 @@
       }).join('');
 
       area.innerHTML = `
-        <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Bank Kata (Klik atau Drag ke kotak kosong):</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Bank Kata (${locked ? 'Terkunci — sudah diperiksa' : 'Klik atau Drag ke kotak kosong'}):</div>
         <div class="word-bank">${bankHtml}</div>
         <div class="wb-group-list">${rowsHtml}</div>
       `;
 
-      area.querySelectorAll('.blank-slot').forEach((slot) => {
-        const itemId = slot.dataset.itemId;
-        const itemRec = getAnswerRecord(itemId);
+      if (!locked) {
+        area.querySelectorAll('.blank-slot').forEach((slot) => {
+          const itemId = slot.dataset.itemId;
+          const itemRec = getAnswerRecord(itemId);
 
-        slot.addEventListener('click', () => {
-          if (itemRec.value) {
-            itemRec.value = '';
-            rec.checked = false;
-          }
-          rec.activeItemId = itemId;
-          renderCurrentQuestion();
+          slot.addEventListener('click', () => {
+            if (itemRec.value) {
+              itemRec.value = '';
+            }
+            rec.activeItemId = itemId;
+            renderCurrentQuestion();
+          });
+          slot.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slot.classList.add('drag-over');
+          });
+          slot.addEventListener('dragleave', () => {
+            slot.classList.remove('drag-over');
+          });
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('drag-over');
+            const word = e.dataTransfer.getData('text/plain');
+            if (word) {
+              itemRec.value = word;
+              const nextEmpty = q.items.find((it) => !getAnswerRecord(it.id).value);
+              if (nextEmpty) rec.activeItemId = nextEmpty.id;
+              renderCurrentQuestion();
+            }
+          });
         });
-        slot.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          slot.classList.add('drag-over');
-        });
-        slot.addEventListener('dragleave', () => {
-          slot.classList.remove('drag-over');
-        });
-        slot.addEventListener('drop', (e) => {
-          e.preventDefault();
-          slot.classList.remove('drag-over');
-          const word = e.dataTransfer.getData('text/plain');
-          if (word) {
-            itemRec.value = word;
-            rec.checked = false;
+
+        area.querySelectorAll('.word-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const targetId = rec.activeItemId || q.items[0].id;
+            const itemRec = getAnswerRecord(targetId);
+            itemRec.value = chip.dataset.word;
             const nextEmpty = q.items.find((it) => !getAnswerRecord(it.id).value);
             if (nextEmpty) rec.activeItemId = nextEmpty.id;
             renderCurrentQuestion();
-          }
+          });
+          chip.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', chip.dataset.word);
+          });
         });
-      });
-
-      area.querySelectorAll('.word-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          const targetId = rec.activeItemId || q.items[0].id;
-          const itemRec = getAnswerRecord(targetId);
-          itemRec.value = chip.dataset.word;
-          rec.checked = false;
-          const nextEmpty = q.items.find((it) => !getAnswerRecord(it.id).value);
-          if (nextEmpty) rec.activeItemId = nextEmpty.id;
-          renderCurrentQuestion();
-        });
-        chip.addEventListener('dragstart', (e) => {
-          e.dataTransfer.setData('text/plain', chip.dataset.word);
-        });
-      });
+      }
       return;
     }
 
@@ -660,15 +661,16 @@
     const S = 320;
     const scale = S / 109;
 
+    const locked = Boolean(rec.checked);
     pane.innerHTML = `
       <div class="kanji-written-bar jp" id="kanjiWrittenBar"></div>
       <div class="canvas-wrap">
         <canvas id="kanjiCanvas" class="draw-canvas" width="${S}" height="${S}"></canvas>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn btn-sm" id="canvasHintBtn">? Petunjuk Goresan</button>
-          <button type="button" class="btn btn-sm" id="canvasUndoCharBtn">⌫ Hapus 1 Huruf</button>
-          <button type="button" class="btn btn-sm" id="canvasClearBtn">↺ Ulangi</button>
-          <span id="kanjiStrokeStatus" style="font-size:12.5px; color:var(--muted);">Memuat data goresan...</span>
+          <button type="button" class="btn btn-sm" id="canvasHintBtn" ${locked ? 'disabled' : ''}>? Petunjuk Goresan</button>
+          <button type="button" class="btn btn-sm" id="canvasUndoCharBtn" ${locked ? 'disabled' : ''}>⌫ Hapus 1 Huruf</button>
+          <button type="button" class="btn btn-sm" id="canvasClearBtn" ${locked ? 'disabled' : ''}>↺ Ulangi</button>
+          <span id="kanjiStrokeStatus" style="font-size:12.5px; color:var(--muted);">${locked ? 'Jawaban terkunci' : 'Memuat data goresan...'}</span>
         </div>
       </div>
     `;
@@ -813,7 +815,7 @@
 
     canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (rec.completed) return;
+      if (rec.completed || rec.checked) return;
       const paths = allStrokePaths[rec.activeCharIdx] || [];
       if (!paths.length) return;
       canvas.setPointerCapture(e.pointerId);
@@ -1024,7 +1026,12 @@
     $('prevQBtn').disabled = state.currentIndex === 0;
     const isLast = state.currentIndex === state.questions.length - 1;
     $('nextQBtn').classList.toggle('hidden', isLast);
+    const q = state.questions[state.currentIndex];
+    const rec = q ? getAnswerRecord(q.id) : null;
+    const isLocked = Boolean(rec && rec.checked);
     $('checkPracticeBtn').classList.remove('hidden');
+    $('checkPracticeBtn').disabled = isLocked;
+    $('checkPracticeBtn').textContent = isLocked ? '✓ Sudah Diperiksa' : 'Periksa Jawaban';
     $('finishQuizBtn').classList.toggle('hidden', !isLast);
   }
 
@@ -1065,13 +1072,112 @@
     }
   });
 
+  function getCheckedReviewItems() {
+    const items = [];
+    for (const q of state.questions) {
+      if (q.type === 'word_bank_group') {
+        const groupRec = getAnswerRecord(q.id);
+        if (!groupRec.checked) continue;
+        for (const sub of q.items) {
+          const subRec = getAnswerRecord(sub.id);
+          items.push({
+            chapterLabel: sub.chapterLabel,
+            section: sub.section,
+            promptBefore: sub.promptBefore,
+            target: sub.target || '___',
+            promptAfter: sub.promptAfter,
+            isBlank: true,
+            userAnswer: subRec.value || '',
+            correctAnswer: sub.answer,
+            meaning: sub.meaning,
+            isCorrect: evaluateAnswer(sub, subRec),
+            drawingDataUrl: ''
+          });
+        }
+      } else {
+        const rec = getAnswerRecord(q.id);
+        if (!rec.checked) continue;
+        items.push({
+          chapterLabel: q.chapterLabel,
+          section: q.section,
+          promptBefore: q.promptBefore,
+          target: q.target,
+          promptAfter: q.promptAfter,
+          isBlank: false,
+          userAnswer: rec.value || '',
+          correctAnswer: q.answer,
+          meaning: q.meaning,
+          isCorrect: evaluateAnswer(q, rec),
+          drawingDataUrl: rec.drawingDataUrl || ''
+        });
+      }
+    }
+    return items;
+  }
+
+  function updateReviewBookCount() {
+    const count = getCheckedReviewItems().length;
+    $('openReviewBookBtn').textContent = `📖 Pembahasan (${count})`;
+  }
+
+  function renderReviewBook() {
+    const items = getCheckedReviewItems();
+    const listEl = $('reviewBookList');
+    if (items.length === 0) {
+      listEl.innerHTML = '<div class="feedback info">Belum ada soal yang diperiksa. Kerjakan soal lalu klik <strong>Periksa Jawaban</strong> untuk melihat pembahasannya di sini.</div>';
+      return;
+    }
+
+    listEl.innerHTML = items.map((item, idx) => {
+      const bHtml = window.renderFullFurigana(item.promptBefore, true);
+      const tHtml = item.isBlank
+        ? `<span class="target-underline">${window.renderFullFurigana(item.correctAnswer, true)}</span>`
+        : `<span class="target-underline">${window.renderFullFurigana(item.target, true)}</span>`;
+      const aHtml = window.renderFullFurigana(item.promptAfter, true);
+      const userAnsHtml = window.renderFullFurigana(item.userAnswer || '(kosong)', true);
+      const correctAnsHtml = window.renderFullFurigana(item.correctAnswer, true);
+
+      return `
+        <div class="feedback ${item.isCorrect ? 'correct' : 'wrong'}" style="margin-bottom:12px;">
+          <div style="font-size:12px; opacity:0.85; margin-bottom:4px;">
+            <strong>#${idx + 1} · ${escapeHtml(item.chapterLabel)} · ${escapeHtml(item.section)}</strong>
+            ${item.isCorrect ? ' — ✓ Benar' : ' — ✗ Belum tepat'}
+          </div>
+          <div class="jp" style="font-size:19px; line-height:2.0; margin-bottom:6px;">
+            ${bHtml}${tHtml}${aHtml}
+          </div>
+          <div style="font-size:14px;">
+            Jawaban Anda: <strong class="jp">${userAnsHtml}</strong> ·
+            Kunci: <strong class="jp">${correctAnsHtml}</strong>
+            <br />
+            Arti / Penjelasan: <em>${escapeHtml(item.meaning)}</em>
+          </div>
+          ${item.drawingDataUrl ? `<img class="drawing-preview" src="${item.drawingDataUrl}" alt="Tulisan tangan" />` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  $('openReviewBookBtn').addEventListener('click', () => {
+    $('runnerView').classList.add('hidden');
+    $('reviewBookView').classList.remove('hidden');
+    renderReviewBook();
+  });
+
+  $('backToQuizFromReviewBtn').addEventListener('click', () => {
+    $('reviewBookView').classList.add('hidden');
+    $('runnerView').classList.remove('hidden');
+  });
+
   $('checkPracticeBtn').addEventListener('click', () => {
     const q = state.questions[state.currentIndex];
     const rec = getAnswerRecord(q.id);
+    if (rec.checked) return;
+
     if (q.type === 'word_bank_group') {
       rec.checked = true;
-      renderAnswerArea(q, rec);
-      renderDots();
+      renderCurrentQuestion();
+      updateReviewBookCount();
       return;
     }
     if (q.type === 'kanji_to_hiragana') {
@@ -1079,7 +1185,8 @@
     }
     rec.checked = true;
     rec.isCorrect = evaluateAnswer(q, rec);
-    renderFeedback(q, rec);
+    renderCurrentQuestion();
+    updateReviewBookCount();
   });
 
   $('finishQuizBtn').addEventListener('click', async () => {
@@ -1147,10 +1254,10 @@
 
     $('resultReviewList').innerHTML = reviewItems.map((item, idx) => `
       <div class="feedback ${item.isCorrect ? 'correct' : 'wrong'}" style="margin-bottom:10px;">
-        <div><strong>#${idx + 1} (${escapeHtml(item.chapterId)})</strong> — <span class="jp">${escapeHtml(item.prompt)}</span></div>
+        <div><strong>#${idx + 1} (${escapeHtml(item.chapterId)})</strong> — <span class="jp" style="line-height:2.0;">${window.renderFullFurigana(item.prompt, true)}</span></div>
         <div style="margin-top:4px;">
-          Jawaban Anda: <strong class="jp">${escapeHtml(item.userAnswer || '(kosong)')}</strong> ·
-          Kunci: <strong class="jp">${escapeHtml(item.correctAnswer)}</strong>
+          Jawaban Anda: <strong class="jp">${window.renderFullFurigana(item.userAnswer || '(kosong)', true)}</strong> ·
+          Kunci: <strong class="jp">${window.renderFullFurigana(item.correctAnswer, true)}</strong>
           <em>(${escapeHtml(item.meaning)})</em>
         </div>
         ${item.drawingDataUrl ? `<img class="drawing-preview" src="${item.drawingDataUrl}" alt="Tulisan tangan" />` : ''}
