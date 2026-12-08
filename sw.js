@@ -1,5 +1,5 @@
-const CACHE_NAME = 'quiz-hyoki-v21';
-const ASSETS = ['./', 'index.html', 'styles.css?v=21', 'romaji.js?v=21', 'furigana.js?v=21', 'app.js?v=21', 'manifest.json?v=21', 'icon.svg', 'quizzes.json'];
+const CACHE_NAME = 'quiz-hyoki-v22';
+const ASSETS = ['./', 'index.html', 'styles.css?v=22', 'romaji.js?v=22', 'furigana.js?v=22', 'app.js?v=22', 'manifest.json?v=22', 'icon.svg', 'quizzes.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

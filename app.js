@@ -201,7 +201,12 @@
     state.showFurigana = !state.showFurigana;
     $('furiganaToggleBtn').textContent = state.showFurigana ? 'あ Furigana: ON' : 'あ Furigana: OFF';
     $('furiganaToggleBtn').classList.toggle('btn-furigana-on', state.showFurigana);
-    renderCurrentQuestion();
+    if (!$('runnerView').classList.contains('hidden')) {
+      renderCurrentQuestion();
+    }
+    if (!$('reviewBookView').classList.contains('hidden')) {
+      renderReviewBook();
+    }
   });
 
   function getAnswerRecord(qId) {
@@ -1187,14 +1192,6 @@
 
   let returnTargetView = 'setupView';
   let activeReviewChapterId = null;
-  let reviewShowFurigana = false;
-
-  $('reviewFuriganaToggleBtn').addEventListener('click', () => {
-    reviewShowFurigana = !reviewShowFurigana;
-    $('reviewFuriganaToggleBtn').textContent = reviewShowFurigana ? 'あ Furigana: ON' : 'あ Furigana: OFF';
-    $('reviewFuriganaToggleBtn').classList.toggle('btn-furigana-on', reviewShowFurigana);
-    renderReviewBook();
-  });
 
   function renderReviewBook() {
     if (!quizData || !quizData.chapters.length) return;
@@ -1220,13 +1217,13 @@
     if (!ch) return;
 
     const questionsHtml = ch.questions.map((q, idx) => {
-      const bHtml = window.renderFullFurigana(q.promptBefore, reviewShowFurigana);
+      const bHtml = window.renderFullFurigana(q.promptBefore, state.showFurigana);
       const isBlank = q.type === 'word_bank';
       const tHtml = isBlank
-        ? `<span class="target-underline">${window.renderFullFurigana(q.answer, reviewShowFurigana)}</span>`
-        : `<span class="target-underline">${window.renderFullFurigana(q.target, reviewShowFurigana)}</span>`;
-      const aHtml = window.renderFullFurigana(q.promptAfter, reviewShowFurigana);
-      const ansHtml = window.renderFullFurigana(q.answer, reviewShowFurigana);
+        ? `<span class="target-underline">${window.renderFullFurigana(q.answer, state.showFurigana)}</span>`
+        : `<span class="target-underline">${window.renderFullFurigana(q.target, state.showFurigana)}</span>`;
+      const aHtml = window.renderFullFurigana(q.promptAfter, state.showFurigana);
+      const ansHtml = window.renderFullFurigana(q.answer, state.showFurigana);
       const hist = historyMap.get(q.id);
       const userBadge = hist
         ? `<span class="badge" style="margin-left:6px; background:${hist.isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${hist.isCorrect ? 'var(--success)' : 'var(--danger)'};">
