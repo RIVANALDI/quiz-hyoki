@@ -101,8 +101,8 @@
           "promptAfter": "学者で、さらによいことには、いい先生だ。",
           "answer": "偉い",
           "wordBank": [
-            "偉い",
             "秘密",
+            "偉い",
             "老人",
             "熟語",
             "魅力"
@@ -118,8 +118,8 @@
           "promptAfter": "は言葉で言えない。",
           "answer": "魅力",
           "wordBank": [
-            "偉い",
             "秘密",
+            "偉い",
             "老人",
             "熟語",
             "魅力"
@@ -135,8 +135,8 @@
           "promptAfter": "がばれた。",
           "answer": "秘密",
           "wordBank": [
-            "偉い",
             "秘密",
+            "偉い",
             "老人",
             "熟語",
             "魅力"
@@ -152,8 +152,8 @@
           "promptAfter": "を覚えておく。",
           "answer": "熟語",
           "wordBank": [
-            "偉い",
             "秘密",
+            "偉い",
             "老人",
             "熟語",
             "魅力"
@@ -169,8 +169,8 @@
           "promptAfter": "は食べ物に難しい。",
           "answer": "老人",
           "wordBank": [
-            "偉い",
             "秘密",
+            "偉い",
             "老人",
             "熟語",
             "魅力"
@@ -314,11 +314,11 @@
           "promptAfter": "するつもりです。",
           "answer": "創設",
           "wordBank": [
-            "創設",
-            "被害",
+            "厳",
             "振り込",
-            "冷蔵庫",
-            "厳"
+            "被害",
+            "創設",
+            "冷蔵庫"
           ],
           "meaning": "mendirikan / membentuk",
           "sentenceMeaning": "Saya berencana mendirikan perusahaan baru."
@@ -331,11 +331,11 @@
           "promptAfter": "は何もなかった。",
           "answer": "被害",
           "wordBank": [
-            "創設",
-            "被害",
+            "厳",
             "振り込",
-            "冷蔵庫",
-            "厳"
+            "被害",
+            "創設",
+            "冷蔵庫"
           ],
           "meaning": "kerusakan / korban",
           "sentenceMeaning": "Tidak ada kerusakan akibat gempa bumi."
@@ -348,11 +348,11 @@
           "promptAfter": "んでください。",
           "answer": "振り込",
           "wordBank": [
-            "創設",
-            "被害",
+            "厳",
             "振り込",
-            "冷蔵庫",
-            "厳"
+            "被害",
+            "創設",
+            "冷蔵庫"
           ],
           "meaning": "mentransfer (uang)",
           "sentenceMeaning": "Tolong transfer 100 dolar ke rekening saya."
@@ -365,11 +365,11 @@
           "promptAfter": "に食品を置いておく。",
           "answer": "冷蔵庫",
           "wordBank": [
-            "創設",
-            "被害",
+            "厳",
             "振り込",
-            "冷蔵庫",
-            "厳"
+            "被害",
+            "創設",
+            "冷蔵庫"
           ],
           "meaning": "kulkas / lemari es",
           "sentenceMeaning": "Menyimpan bahan makanan di dalam kulkas."
@@ -382,11 +382,11 @@
           "promptAfter": "しくても、できません。",
           "answer": "厳",
           "wordBank": [
-            "創設",
-            "被害",
+            "厳",
             "振り込",
-            "冷蔵庫",
-            "厳"
+            "被害",
+            "創設",
+            "冷蔵庫"
           ],
           "meaning": "keras / ketat (厳しい)",
           "sentenceMeaning": "Latihan sekeras apa pun tidak sanggup dilakukan."
@@ -634,12 +634,12 @@
           "promptAfter": "のように90歳まで生きると言ってました。",
           "answer": "口癖",
           "wordBank": [
-            "口癖",
-            "捜し物",
-            "税金",
             "咳払い",
-            "新潮",
-            "嫁"
+            "捜し物",
+            "口癖",
+            "税金",
+            "嫁",
+            "新潮"
           ],
           "meaning": "kebiasaan bicara / ucapan favorit",
           "sentenceMeaning": "Nenek selalu mengucapkan kebiasaan bicaranya bahwa beliau akan hidup sampai usia 90 tahun."
@@ -652,12 +652,12 @@
           "promptAfter": "をしていた。",
           "answer": "捜し物",
           "wordBank": [
-            "口癖",
-            "捜し物",
-            "税金",
             "咳払い",
-            "新潮",
-            "嫁"
+            "捜し物",
+            "口癖",
+            "税金",
+            "嫁",
+            "新潮"
           ],
           "meaning": "mencari barang hilang",
           "sentenceMeaning": "Orang ini sedang mencari sesuatu di tempat yang gelap."
@@ -670,12 +670,12 @@
           "promptAfter": "を支払いください。",
           "answer": "税金",
           "wordBank": [
-            "口癖",
-            "捜し物",
-            "税金",
             "咳払い",
-            "新潮",
-            "嫁"
+            "捜し物",
+            "口癖",
+            "税金",
+            "嫁",
+            "新潮"
           ],
           "meaning": "pajak",
           "sentenceMeaning": "Silakan bayar pajak."
@@ -688,12 +688,12 @@
           "promptAfter": "するくせがある。",
           "answer": "咳払い",
           "wordBank": [
-            "口癖",
-            "捜し物",
-            "税金",
             "咳払い",
-            "新潮",
-            "嫁"
+            "捜し物",
+            "口癖",
+            "税金",
+            "嫁",
+            "新潮"
           ],
           "meaning": "berdeham",
           "sentenceMeaning": "Dia punya kebiasaan berdeham sebelum berbicara."
@@ -706,12 +706,12 @@
           "promptAfter": "文庫は日本で最も歴史のある文庫本レベルです。",
           "answer": "新潮",
           "wordBank": [
-            "口癖",
-            "捜し物",
-            "税金",
             "咳払い",
-            "新潮",
-            "嫁"
+            "捜し物",
+            "口癖",
+            "税金",
+            "嫁",
+            "新潮"
           ],
           "meaning": "Shinchō (penerbit Shincho Bunko)",
           "sentenceMeaning": "Shincho Bunko adalah lini buku saku paling bersejarah di Jepang."
@@ -724,12 +724,12 @@
           "promptAfter": "です。",
           "answer": "嫁",
           "wordBank": [
-            "口癖",
-            "捜し物",
-            "税金",
             "咳払い",
-            "新潮",
-            "嫁"
+            "捜し物",
+            "口癖",
+            "税金",
+            "嫁",
+            "新潮"
           ],
           "meaning": "menantu perempuan / istri",
           "sentenceMeaning": "Suami saya punya dua kakak laki-laki; artinya saya adalah menantu perempuan (istri anak ketiga)."
@@ -850,11 +850,11 @@
           "promptAfter": "しております。",
           "answer": "添付",
           "wordBank": [
+            "下積み",
             "添付",
             "優秀",
-            "下積み",
-            "防ぐ",
-            "喜劇"
+            "喜劇",
+            "防ぐ"
           ],
           "meaning": "melampirkan (email)",
           "sentenceMeaning": "Melalui email ini saya melampirkan laporan bulanan."
@@ -867,11 +867,11 @@
           "promptAfter": "成績で卒業した。",
           "answer": "優秀",
           "wordBank": [
+            "下積み",
             "添付",
             "優秀",
-            "下積み",
-            "防ぐ",
-            "喜劇"
+            "喜劇",
+            "防ぐ"
           ],
           "meaning": "unggul / berprestasi",
           "sentenceMeaning": "Dia lulus dengan prestasi yang unggul."
@@ -884,11 +884,11 @@
           "promptAfter": "の人間の心の痛みを知っている。",
           "answer": "下積み",
           "wordBank": [
+            "下積み",
             "添付",
             "優秀",
-            "下積み",
-            "防ぐ",
-            "喜劇"
+            "喜劇",
+            "防ぐ"
           ],
           "meaning": "bekerja di balik layar / posisi bawah",
           "sentenceMeaning": "Mengetahui pahit-manis perjuangan orang-orang di balik layar yang menopang dunia gemerlap."
@@ -901,11 +901,11 @@
           "promptAfter": "。",
           "answer": "防ぐ",
           "wordBank": [
+            "下積み",
             "添付",
             "優秀",
-            "下積み",
-            "防ぐ",
-            "喜劇"
+            "喜劇",
+            "防ぐ"
           ],
           "meaning": "mencegah",
           "sentenceMeaning": "Garam mencegah ikan membusuk."
@@ -918,11 +918,11 @@
           "promptAfter": "役者は大変かっこいい。",
           "answer": "喜劇",
           "wordBank": [
+            "下積み",
             "添付",
             "優秀",
-            "下積み",
-            "防ぐ",
-            "喜劇"
+            "喜劇",
+            "防ぐ"
           ],
           "meaning": "komedi",
           "sentenceMeaning": "Aktor komedi itu sangat keren."
@@ -1055,11 +1055,11 @@
           "promptAfter": "した。",
           "answer": "遅刻",
           "wordBank": [
-            "遅刻",
-            "激しい",
             "厄介",
-            "患者",
-            "録音"
+            "遅刻",
+            "録音",
+            "激しい",
+            "患者"
           ],
           "meaning": "terlambat",
           "sentenceMeaning": "Terlambat seperti biasanya."
@@ -1072,11 +1072,11 @@
           "promptAfter": "痛みを覚えた。",
           "answer": "激しい",
           "wordBank": [
-            "遅刻",
-            "激しい",
             "厄介",
-            "患者",
-            "録音"
+            "遅刻",
+            "録音",
+            "激しい",
+            "患者"
           ],
           "meaning": "hebat / dahsyat (rasa sakit)",
           "sentenceMeaning": "Merasakan rasa sakit yang hebat di tubuh."
@@ -1089,11 +1089,11 @@
           "promptAfter": "なことがある。",
           "answer": "厄介",
           "wordBank": [
-            "遅刻",
-            "激しい",
             "厄介",
-            "患者",
-            "録音"
+            "遅刻",
+            "録音",
+            "激しい",
+            "患者"
           ],
           "meaning": "merepotkan",
           "sentenceMeaning": "Hal-hal yang merepotkan terjadi silih berganti."
@@ -1106,11 +1106,11 @@
           "promptAfter": "が確かに治るとは私は申しません。",
           "answer": "患者",
           "wordBank": [
-            "遅刻",
-            "激しい",
             "厄介",
-            "患者",
-            "録音"
+            "遅刻",
+            "録音",
+            "激しい",
+            "患者"
           ],
           "meaning": "pasien",
           "sentenceMeaning": "Saya tidak menjamin pasien pasti akan sembuh."
@@ -1123,11 +1123,11 @@
           "promptAfter": "した。",
           "answer": "録音",
           "wordBank": [
-            "遅刻",
-            "激しい",
             "厄介",
-            "患者",
-            "録音"
+            "遅刻",
+            "録音",
+            "激しい",
+            "患者"
           ],
           "meaning": "rekam suara",
           "sentenceMeaning": "Penjelasan ini direkam ke dalam kaset."
@@ -1278,10 +1278,10 @@
           "promptAfter": "だが、幸せだ。",
           "answer": "貧乏",
           "wordBank": [
-            "貧乏",
-            "縛ばり",
             "唱え",
-            "鑑賞"
+            "縛ばり",
+            "鑑賞",
+            "貧乏"
           ],
           "meaning": "miskin",
           "sentenceMeaning": "Dia miskin, tetapi bahagia."
@@ -1294,10 +1294,10 @@
           "promptAfter": "ました。",
           "answer": "縛ばり",
           "wordBank": [
-            "貧乏",
-            "縛ばり",
             "唱え",
-            "鑑賞"
+            "縛ばり",
+            "鑑賞",
+            "貧乏"
           ],
           "meaning": "mengikat",
           "sentenceMeaning": "Mengikatnya erat-erat agar ia tidak bisa melarikan diri."
@@ -1310,10 +1310,10 @@
           "promptAfter": "ました。",
           "answer": "唱え",
           "wordBank": [
-            "貧乏",
-            "縛ばり",
             "唱え",
-            "鑑賞"
+            "縛ばり",
+            "鑑賞",
+            "貧乏"
           ],
           "meaning": "menyuarakan (penolakan)",
           "sentenceMeaning": "Yamada menyuarakan penolakan terhadap rencana itu."
@@ -1326,10 +1326,10 @@
           "promptAfter": "できるようになりたいです。",
           "answer": "鑑賞",
           "wordBank": [
-            "貧乏",
-            "縛ばり",
             "唱え",
-            "鑑賞"
+            "縛ばり",
+            "鑑賞",
+            "貧乏"
           ],
           "meaning": "mengapresiasi / menikmati (seni/musik)",
           "sentenceMeaning": "Dia ingin bisa menikmati dan mengapresiasi musik."
@@ -1467,11 +1467,11 @@
           "promptAfter": "があって、誰でも羊を飼える。",
           "answer": "牧草",
           "wordBank": [
-            "牧草",
             "照",
+            "牧草",
             "謎",
-            "建築",
-            "棲"
+            "棲",
+            "建築"
           ],
           "meaning": "rumput ternak / padang rumput",
           "sentenceMeaning": "Di lahan bersama ada padang rumput, siapa saja boleh memelihara domba."
@@ -1484,11 +1484,11 @@
           "promptAfter": "っても明日は出発します。",
           "answer": "照",
           "wordBank": [
-            "牧草",
             "照",
+            "牧草",
             "謎",
-            "建築",
-            "棲"
+            "棲",
+            "建築"
           ],
           "meaning": "cerah / bersinar (照っても)",
           "sentenceMeaning": "Baik hujan maupun cerah, besok tetap berangkat."
@@ -1501,11 +1501,11 @@
           "promptAfter": "の答えを考えつきますか。",
           "answer": "謎",
           "wordBank": [
-            "牧草",
             "照",
+            "牧草",
             "謎",
-            "建築",
-            "棲"
+            "棲",
+            "建築"
           ],
           "meaning": "teka-teki / misteri",
           "sentenceMeaning": "Bisakah Anda memikirkan jawaban teka-teki ini?"
@@ -1518,11 +1518,11 @@
           "promptAfter": "で有名だ。",
           "answer": "建築",
           "wordBank": [
-            "牧草",
             "照",
+            "牧草",
             "謎",
-            "建築",
-            "棲"
+            "棲",
+            "建築"
           ],
           "meaning": "arsitektur / bangunan",
           "sentenceMeaning": "Roma terkenal dengan arsitektur kunonya."
@@ -1535,11 +1535,11 @@
           "promptAfter": "んでいた。",
           "answer": "棲",
           "wordBank": [
-            "牧草",
             "照",
+            "牧草",
             "謎",
-            "建築",
-            "棲"
+            "棲",
+            "建築"
           ],
           "meaning": "mendiami / tinggal (棲んでいた)",
           "sentenceMeaning": "Bison (banteng Amerika) mendiami wilayah yang luas."
@@ -1674,8 +1674,8 @@
           "answer": "鐘",
           "wordBank": [
             "鐘",
-            "網",
-            "蝶"
+            "蝶",
+            "網"
           ],
           "meaning": "lonceng",
           "sentenceMeaning": "Lonceng gereja sedang berbunyi."
@@ -1689,8 +1689,8 @@
           "answer": "網",
           "wordBank": [
             "鐘",
-            "網",
-            "蝶"
+            "蝶",
+            "網"
           ],
           "meaning": "jaring / jala",
           "sentenceMeaning": "Semua yang tertangkap di jaring dianggap ikan."
@@ -1704,8 +1704,8 @@
           "answer": "蝶",
           "wordBank": [
             "鐘",
-            "網",
-            "蝶"
+            "蝶",
+            "網"
           ],
           "meaning": "kupu-kupu",
           "sentenceMeaning": "Menangkap kupu-kupu yang indah."
