@@ -68,6 +68,7 @@
       }
     }
     renderChapterGrid();
+    updateReviewBookCount();
   }
 
   // Brand Home button with confirmation warning
@@ -1072,56 +1073,73 @@
     }
   });
 
-  function getCheckedReviewItems() {
-    const items = [];
-    for (const q of state.questions) {
-      if (q.type === 'word_bank_group') {
-        const groupRec = getAnswerRecord(q.id);
-        if (!groupRec.checked) continue;
-        for (const sub of q.items) {
-          const subRec = getAnswerRecord(sub.id);
-          items.push({
-            chapterLabel: sub.chapterLabel,
-            section: sub.section,
-            promptBefore: sub.promptBefore,
-            target: sub.target || '___',
-            promptAfter: sub.promptAfter,
-            isBlank: true,
-            userAnswer: subRec.value || '',
-            correctAnswer: sub.answer,
-            meaning: sub.meaning,
-            isCorrect: evaluateAnswer(sub, subRec),
-            drawingDataUrl: ''
-          });
-        }
-      } else {
-        const rec = getAnswerRecord(q.id);
-        if (!rec.checked) continue;
-        items.push({
-          chapterLabel: q.chapterLabel,
-          section: q.section,
-          promptBefore: q.promptBefore,
-          target: q.target,
-          promptAfter: q.promptAfter,
-          isBlank: false,
-          userAnswer: rec.value || '',
-          correctAnswer: q.answer,
-          meaning: q.meaning,
-          isCorrect: evaluateAnswer(q, rec),
-          drawingDataUrl: rec.drawingDataUrl || ''
+  const REVIEW_HISTORY_KEY = 'quiz_hyoki_review_history_v1';
+
+  function loadReviewHistory() {
+    try {
+      return JSON.parse(localStorage.getItem(REVIEW_HISTORY_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCheckedItemToHistory(item) {
+    const list = loadReviewHistory();
+    const idx = list.findIndex((x) => x.id === item.id);
+    if (idx >= 0) {
+      list[idx] = item;
+    } else {
+      list.unshift(item);
+    }
+    localStorage.setItem(REVIEW_HISTORY_KEY, JSON.stringify(list));
+  }
+
+  function recordCheckedToHistory(q, rec) {
+    if (q.type === 'word_bank_group') {
+      for (const sub of q.items) {
+        const subRec = getAnswerRecord(sub.id);
+        saveCheckedItemToHistory({
+          id: sub.id,
+          chapterLabel: sub.chapterLabel,
+          section: sub.section,
+          promptBefore: sub.promptBefore,
+          target: sub.target || '___',
+          promptAfter: sub.promptAfter,
+          isBlank: true,
+          userAnswer: subRec.value || '',
+          correctAnswer: sub.answer,
+          meaning: sub.meaning,
+          isCorrect: evaluateAnswer(sub, subRec),
+          drawingDataUrl: ''
         });
       }
+    } else {
+      saveCheckedItemToHistory({
+        id: q.id,
+        chapterLabel: q.chapterLabel,
+        section: q.section,
+        promptBefore: q.promptBefore,
+        target: q.target,
+        promptAfter: q.promptAfter,
+        isBlank: false,
+        userAnswer: rec.value || '',
+        correctAnswer: q.answer,
+        meaning: q.meaning,
+        isCorrect: evaluateAnswer(q, rec),
+        drawingDataUrl: rec.drawingDataUrl || ''
+      });
     }
-    return items;
   }
 
   function updateReviewBookCount() {
-    const count = getCheckedReviewItems().length;
+    const count = loadReviewHistory().length;
     $('openReviewBookBtn').textContent = `📖 Pembahasan (${count})`;
   }
 
+  let returnTargetView = 'setupView';
+
   function renderReviewBook() {
-    const items = getCheckedReviewItems();
+    const items = loadReviewHistory();
     const listEl = $('reviewBookList');
     if (items.length === 0) {
       listEl.innerHTML = '<div class="feedback info">Belum ada soal yang diperiksa. Kerjakan soal lalu klik <strong>Periksa Jawaban</strong> untuk melihat pembahasannya di sini.</div>';
@@ -1159,14 +1177,24 @@
   }
 
   $('openReviewBookBtn').addEventListener('click', () => {
+    if (!$('runnerView').classList.contains('hidden')) {
+      returnTargetView = 'runnerView';
+    } else if (!$('resultView').classList.contains('hidden')) {
+      returnTargetView = 'resultView';
+    } else {
+      returnTargetView = 'setupView';
+    }
+    $('setupView').classList.add('hidden');
     $('runnerView').classList.add('hidden');
+    $('resultView').classList.add('hidden');
     $('reviewBookView').classList.remove('hidden');
+    $('backToQuizFromReviewBtn').textContent = returnTargetView === 'runnerView' ? '← Kembali ke Kuis' : '← Kembali';
     renderReviewBook();
   });
 
   $('backToQuizFromReviewBtn').addEventListener('click', () => {
     $('reviewBookView').classList.add('hidden');
-    $('runnerView').classList.remove('hidden');
+    $(returnTargetView).classList.remove('hidden');
   });
 
   $('checkPracticeBtn').addEventListener('click', () => {
@@ -1176,6 +1204,7 @@
 
     if (q.type === 'word_bank_group') {
       rec.checked = true;
+      recordCheckedToHistory(q, rec);
       renderCurrentQuestion();
       updateReviewBookCount();
       return;
@@ -1185,6 +1214,7 @@
     }
     rec.checked = true;
     rec.isCorrect = evaluateAnswer(q, rec);
+    recordCheckedToHistory(q, rec);
     renderCurrentQuestion();
     updateReviewBookCount();
   });
