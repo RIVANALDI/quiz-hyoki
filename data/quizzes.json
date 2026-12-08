@@ -480,7 +480,7 @@
           "type": "word_bank",
           "promptBefore": "旧暦は",
           "promptAfter": "という呼び名も使われていた。",
-          "answer": "太陰",
+          "answer": "弥生",
           "wordBank": [
             "改善",
             "足跡",
@@ -489,8 +489,8 @@
             "太陰",
             "弥生"
           ],
-          "meaning": "bulan (lunar)",
-          "sentenceMeaning": "Kalender lama juga dikenal dengan sebutan Taiin (kalender lunar)."
+          "meaning": "Yayoi (nama tradisional bulan ke-3)",
+          "sentenceMeaning": "Pada kalender lama, sebutan Yayoi juga digunakan."
         },
         {
           "id": "17-p2-3",
