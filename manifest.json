@@ -1,0 +1,18 @@
+{
+  "name": "上級表記 I クイズ",
+  "short_name": "Quiz Hyoki",
+  "description": "Latihan & Ujian Kanji / Hyoki (Bab 13-24)",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#3b5bfd",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
