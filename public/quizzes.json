@@ -15,8 +15,11 @@
           "target": "影響",
           "promptAfter": "する。",
           "answer": "えいきょう",
-          "acceptAnswers": ["えいきょう"],
-          "meaning": "pengaruh / dampak"
+          "acceptAnswers": [
+            "えいきょう"
+          ],
+          "meaning": "pengaruh / dampak",
+          "sentenceMeaning": "Stres berpengaruh terhadap kesehatan."
         },
         {
           "id": "13-15-p1-2",
@@ -26,8 +29,11 @@
           "target": "向日葵",
           "promptAfter": "は夏の代表花です。",
           "answer": "ひまわり",
-          "acceptAnswers": ["ひまわり"],
-          "meaning": "bunga matahari"
+          "acceptAnswers": [
+            "ひまわり"
+          ],
+          "meaning": "bunga matahari",
+          "sentenceMeaning": "Bunga matahari adalah bunga yang mewakili musim panas."
         },
         {
           "id": "13-15-p1-3",
@@ -37,8 +43,11 @@
           "target": "謙遜",
           "promptAfter": "しながらも、自慢してください。",
           "answer": "けんそん",
-          "acceptAnswers": ["けんそん"],
-          "meaning": "rendah hati"
+          "acceptAnswers": [
+            "けんそん"
+          ],
+          "meaning": "rendah hati",
+          "sentenceMeaning": "Mahasiswa laki-laki itu menyombongkan diri sambil bersikap rendah hati."
         },
         {
           "id": "13-15-p2-1",
@@ -48,8 +57,12 @@
           "target": "きそいます",
           "promptAfter": "。",
           "answer": "競います",
-          "acceptAnswers": ["競います", "競"],
-          "meaning": "bersaing / berkompetisi"
+          "acceptAnswers": [
+            "競います",
+            "競"
+          ],
+          "meaning": "bersaing / berkompetisi",
+          "sentenceMeaning": "Tim kami bersaing dengan tim yang kuat."
         },
         {
           "id": "13-15-p2-2",
@@ -59,8 +72,11 @@
           "target": "きょだい",
           "promptAfter": "な都市だ。",
           "answer": "巨大",
-          "acceptAnswers": ["巨大"],
-          "meaning": "raksasa / sangat besar"
+          "acceptAnswers": [
+            "巨大"
+          ],
+          "meaning": "raksasa / sangat besar",
+          "sentenceMeaning": "Jakarta adalah kota terbesar (raksasa) di Indonesia."
         },
         {
           "id": "13-15-p2-3",
@@ -70,8 +86,12 @@
           "target": "ゆれる",
           "promptAfter": "。",
           "answer": "揺れる",
-          "acceptAnswers": ["揺れる", "揺"],
-          "meaning": "bergoyang / bergetar"
+          "acceptAnswers": [
+            "揺れる",
+            "揺"
+          ],
+          "meaning": "bergoyang / bergetar",
+          "sentenceMeaning": "Bangunan bergoyang karena gempa bumi."
         },
         {
           "id": "13-15-p3-1",
@@ -80,8 +100,15 @@
           "promptBefore": "彼は",
           "promptAfter": "学者で、さらによいことには、いい先生だ。",
           "answer": "偉い",
-          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
-          "meaning": "hebat / terkemuka"
+          "wordBank": [
+            "偉い",
+            "秘密",
+            "老人",
+            "熟語",
+            "魅力"
+          ],
+          "meaning": "hebat / terkemuka",
+          "sentenceMeaning": "Dia adalah ilmuwan yang hebat, dan lebih baik lagi, dia juga guru yang baik."
         },
         {
           "id": "13-15-p3-2",
@@ -90,8 +117,15 @@
           "promptBefore": "彼女の",
           "promptAfter": "は言葉で言えない。",
           "answer": "魅力",
-          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
-          "meaning": "pesona / daya tarik"
+          "wordBank": [
+            "偉い",
+            "秘密",
+            "老人",
+            "熟語",
+            "魅力"
+          ],
+          "meaning": "pesona / daya tarik",
+          "sentenceMeaning": "Pesonanya tidak bisa diungkapkan dengan kata-kata."
         },
         {
           "id": "13-15-p3-3",
@@ -100,8 +134,15 @@
           "promptBefore": "彼の",
           "promptAfter": "がばれた。",
           "answer": "秘密",
-          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
-          "meaning": "rahasia"
+          "wordBank": [
+            "偉い",
+            "秘密",
+            "老人",
+            "熟語",
+            "魅力"
+          ],
+          "meaning": "rahasia",
+          "sentenceMeaning": "Rahasianya terbongkar."
         },
         {
           "id": "13-15-p3-4",
@@ -110,8 +151,15 @@
           "promptBefore": "授業の前に漢字の",
           "promptAfter": "を覚えておく。",
           "answer": "熟語",
-          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
-          "meaning": "kata majemuk kanji (jukugo)"
+          "wordBank": [
+            "偉い",
+            "秘密",
+            "老人",
+            "熟語",
+            "魅力"
+          ],
+          "meaning": "kata majemuk kanji (jukugo)",
+          "sentenceMeaning": "Sebelum pelajaran, hafalkan kata majemuk kanji terlebih dahulu."
         },
         {
           "id": "13-15-p3-5",
@@ -120,8 +168,15 @@
           "promptBefore": "あの",
           "promptAfter": "は食べ物に難しい。",
           "answer": "老人",
-          "wordBank": ["偉い", "秘密", "老人", "熟語", "魅力"],
-          "meaning": "orang tua / lansia"
+          "wordBank": [
+            "偉い",
+            "秘密",
+            "老人",
+            "熟語",
+            "魅力"
+          ],
+          "meaning": "orang tua / lansia",
+          "sentenceMeaning": "Orang tua itu pemilih soal makanan."
         }
       ]
     },
@@ -139,8 +194,13 @@
           "target": "漏れてしまった",
           "promptAfter": "。",
           "answer": "もれてしまった",
-          "acceptAnswers": ["もれてしまった", "もれて", "もれ"],
-          "meaning": "bocor (informasi)"
+          "acceptAnswers": [
+            "もれてしまった",
+            "もれて",
+            "もれ"
+          ],
+          "meaning": "bocor (informasi)",
+          "sentenceMeaning": "Informasi pribadi telah bocor."
         },
         {
           "id": "16-p1-2",
@@ -150,8 +210,12 @@
           "target": "盗まれた",
           "promptAfter": "。",
           "answer": "ぬすまれた",
-          "acceptAnswers": ["ぬすまれた", "ぬすまれ"],
-          "meaning": "dicuri"
+          "acceptAnswers": [
+            "ぬすまれた",
+            "ぬすまれ"
+          ],
+          "meaning": "dicuri",
+          "sentenceMeaning": "Uang saya dicuri."
         },
         {
           "id": "16-p1-3",
@@ -161,8 +225,11 @@
           "target": "骨折",
           "promptAfter": "した。",
           "answer": "こっせつ",
-          "acceptAnswers": ["こっせつ"],
-          "meaning": "patah tulang"
+          "acceptAnswers": [
+            "こっせつ"
+          ],
+          "meaning": "patah tulang",
+          "sentenceMeaning": "Kaki saya patah tulang saat bermain sepak bola."
         },
         {
           "id": "16-p1-4",
@@ -172,8 +239,11 @@
           "target": "鍵",
           "promptAfter": "を預かってくれ。",
           "answer": "かぎ",
-          "acceptAnswers": ["かぎ"],
-          "meaning": "kunci"
+          "acceptAnswers": [
+            "かぎ"
+          ],
+          "meaning": "kunci",
+          "sentenceMeaning": "Tolong titip jaga kunci ini."
         },
         {
           "id": "16-p2-1",
@@ -183,8 +253,12 @@
           "target": "もえる",
           "promptAfter": "。",
           "answer": "燃える",
-          "acceptAnswers": ["燃える", "燃"],
-          "meaning": "terbakar"
+          "acceptAnswers": [
+            "燃える",
+            "燃"
+          ],
+          "meaning": "terbakar",
+          "sentenceMeaning": "Rumah terbakar akibat kebakaran."
         },
         {
           "id": "16-p2-2",
@@ -194,8 +268,11 @@
           "target": "いかん",
           "promptAfter": "な点が多い。",
           "answer": "遺憾",
-          "acceptAnswers": ["遺憾"],
-          "meaning": "disayangkan"
+          "acceptAnswers": [
+            "遺憾"
+          ],
+          "meaning": "disayangkan",
+          "sentenceMeaning": "Ada banyak hal yang disayangkan dari hasil ini."
         },
         {
           "id": "16-p2-3",
@@ -205,8 +282,13 @@
           "target": "なぐさめた",
           "promptAfter": "。",
           "answer": "慰めた",
-          "acceptAnswers": ["慰めた", "慰め", "慰"],
-          "meaning": "menghibur"
+          "acceptAnswers": [
+            "慰めた",
+            "慰め",
+            "慰"
+          ],
+          "meaning": "menghibur",
+          "sentenceMeaning": "Dia dihibur oleh bunga."
         },
         {
           "id": "16-p2-4",
@@ -216,8 +298,13 @@
           "target": "たずねた",
           "promptAfter": "。",
           "answer": "尋ねた",
-          "acceptAnswers": ["尋ねた", "尋ね", "尋"],
-          "meaning": "bertanya"
+          "acceptAnswers": [
+            "尋ねた",
+            "尋ね",
+            "尋"
+          ],
+          "meaning": "bertanya",
+          "sentenceMeaning": "Dia menanyakan jalan kepada polisi."
         },
         {
           "id": "16-p3-1",
@@ -226,8 +313,15 @@
           "promptBefore": "新しい会社を",
           "promptAfter": "するつもりです。",
           "answer": "創設",
-          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
-          "meaning": "mendirikan / membentuk"
+          "wordBank": [
+            "創設",
+            "被害",
+            "振り込",
+            "冷蔵庫",
+            "厳"
+          ],
+          "meaning": "mendirikan / membentuk",
+          "sentenceMeaning": "Saya berencana mendirikan perusahaan baru."
         },
         {
           "id": "16-p3-2",
@@ -236,8 +330,15 @@
           "promptBefore": "地震の",
           "promptAfter": "は何もなかった。",
           "answer": "被害",
-          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
-          "meaning": "kerusakan / korban"
+          "wordBank": [
+            "創設",
+            "被害",
+            "振り込",
+            "冷蔵庫",
+            "厳"
+          ],
+          "meaning": "kerusakan / korban",
+          "sentenceMeaning": "Tidak ada kerusakan akibat gempa bumi."
         },
         {
           "id": "16-p3-3",
@@ -246,8 +347,15 @@
           "promptBefore": "私の口座に１００ドルを",
           "promptAfter": "んでください。",
           "answer": "振り込",
-          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
-          "meaning": "mentransfer (uang)"
+          "wordBank": [
+            "創設",
+            "被害",
+            "振り込",
+            "冷蔵庫",
+            "厳"
+          ],
+          "meaning": "mentransfer (uang)",
+          "sentenceMeaning": "Tolong transfer 100 dolar ke rekening saya."
         },
         {
           "id": "16-p3-4",
@@ -256,8 +364,15 @@
           "promptBefore": "",
           "promptAfter": "に食品を置いておく。",
           "answer": "冷蔵庫",
-          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
-          "meaning": "kulkas / lemari es"
+          "wordBank": [
+            "創設",
+            "被害",
+            "振り込",
+            "冷蔵庫",
+            "厳"
+          ],
+          "meaning": "kulkas / lemari es",
+          "sentenceMeaning": "Menyimpan makanan di dalam kulkas."
         },
         {
           "id": "16-p3-5",
@@ -266,8 +381,15 @@
           "promptBefore": "練習はどんなに",
           "promptAfter": "しくても、できません。",
           "answer": "厳",
-          "wordBank": ["創設", "被害", "振り込", "冷蔵庫", "厳"],
-          "meaning": "keras / ketat (厳しい)"
+          "wordBank": [
+            "創設",
+            "被害",
+            "振り込",
+            "冷蔵庫",
+            "厳"
+          ],
+          "meaning": "keras / ketat (厳しい)",
+          "sentenceMeaning": "Latihannya sekeras apa pun tidak bisa dilakukan."
         }
       ]
     },
@@ -285,8 +407,12 @@
           "target": "補った",
           "promptAfter": "ほうがいい。",
           "answer": "おぎなった",
-          "acceptAnswers": ["おぎなった", "おぎな"],
-          "meaning": "melengkapi / menambal kekurangan"
+          "acceptAnswers": [
+            "おぎなった",
+            "おぎな"
+          ],
+          "meaning": "melengkapi / menambal kekurangan",
+          "sentenceMeaning": "Sebaiknya Anda melengkapi vitamin dalam makanan Anda."
         },
         {
           "id": "17-p1-2",
@@ -296,8 +422,11 @@
           "target": "旧暦",
           "promptAfter": "にしたがって正月を祝います。",
           "answer": "きゅうれき",
-          "acceptAnswers": ["きゅうれき"],
-          "meaning": "kalender lama / lunar"
+          "acceptAnswers": [
+            "きゅうれき"
+          ],
+          "meaning": "kalender lama / lunar",
+          "sentenceMeaning": "Tiongkok merayakan Tahun Baru mengikuti kalender lama."
         },
         {
           "id": "17-p1-3",
@@ -307,8 +436,11 @@
           "target": "節句",
           "promptAfter": "と関係の深いしょうぶは、花は美しくないです。",
           "answer": "せっく",
-          "acceptAnswers": ["せっく"],
-          "meaning": "perayaan musim tradisional (sekku)"
+          "acceptAnswers": [
+            "せっく"
+          ],
+          "meaning": "perayaan musim tradisional (sekku)",
+          "sentenceMeaning": "Bunga iris yang berkaitan erat dengan perayaan Tango no Sekku ini tidak indah."
         },
         {
           "id": "17-p1-4",
@@ -318,8 +450,11 @@
           "target": "睦月",
           "promptAfter": "は現代では新暦の1月の別名として使われます。",
           "answer": "むつき",
-          "acceptAnswers": ["むつき"],
-          "meaning": "Mutsuki (bulan 1 tradisional)"
+          "acceptAnswers": [
+            "むつき"
+          ],
+          "meaning": "Mutsuki (bulan 1 tradisional)",
+          "sentenceMeaning": "Mutsuki pada zaman modern digunakan sebagai nama lain bulan Januari kalender baru."
         },
         {
           "id": "17-p2-1",
@@ -328,8 +463,16 @@
           "promptBefore": "２０２４年度は",
           "promptAfter": "です。",
           "answer": "閏年",
-          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
-          "meaning": "tahun kabisat (うるうどし)"
+          "wordBank": [
+            "改善",
+            "足跡",
+            "邪魔",
+            "閏年",
+            "太陰",
+            "弥生"
+          ],
+          "meaning": "tahun kabisat (うるうどし)",
+          "sentenceMeaning": "Tahun 2024 adalah tahun kabisat."
         },
         {
           "id": "17-p2-2",
@@ -338,8 +481,16 @@
           "promptBefore": "旧暦は",
           "promptAfter": "という呼び名も使われていた。",
           "answer": "太陰",
-          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
-          "meaning": "bulan (lunar)"
+          "wordBank": [
+            "改善",
+            "足跡",
+            "邪魔",
+            "閏年",
+            "太陰",
+            "弥生"
+          ],
+          "meaning": "bulan (lunar)",
+          "sentenceMeaning": "Kalender lama juga disebut dengan nama kalender lunar (Taiin)."
         },
         {
           "id": "17-p2-3",
@@ -348,8 +499,16 @@
           "promptBefore": "テーブルに猫の",
           "promptAfter": "がついている。",
           "answer": "足跡",
-          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
-          "meaning": "jejak kaki"
+          "wordBank": [
+            "改善",
+            "足跡",
+            "邪魔",
+            "閏年",
+            "太陰",
+            "弥生"
+          ],
+          "meaning": "jejak kaki",
+          "sentenceMeaning": "Di meja terdapat jejak kaki kucing."
         },
         {
           "id": "17-p2-4",
@@ -358,8 +517,16 @@
           "promptBefore": "勉強中に",
           "promptAfter": "をしないでくれ。",
           "answer": "邪魔",
-          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
-          "meaning": "mengganggu"
+          "wordBank": [
+            "改善",
+            "足跡",
+            "邪魔",
+            "閏年",
+            "太陰",
+            "弥生"
+          ],
+          "meaning": "mengganggu",
+          "sentenceMeaning": "Tolong jangan mengganggu saat sedang belajar."
         },
         {
           "id": "17-p2-5",
@@ -368,8 +535,16 @@
           "promptBefore": "1872まで日本で使われていた歴は",
           "promptAfter": "暦と呼ばれる暦でした。",
           "answer": "太陰",
-          "wordBank": ["改善", "足跡", "邪魔", "閏年", "太陰", "弥生"],
-          "meaning": "kalender lunar (太陰暦)"
+          "wordBank": [
+            "改善",
+            "足跡",
+            "邪魔",
+            "閏年",
+            "太陰",
+            "弥生"
+          ],
+          "meaning": "kalender lunar (太陰暦)",
+          "sentenceMeaning": "Kalender yang digunakan di Jepang hingga 1872 disebut kalender lunar (Taiinreki)."
         }
       ]
     },
@@ -387,8 +562,11 @@
           "target": "金属",
           "promptAfter": "です。",
           "answer": "きんぞく",
-          "acceptAnswers": ["きんぞく"],
-          "meaning": "logam"
+          "acceptAnswers": [
+            "きんぞく"
+          ],
+          "meaning": "logam",
+          "sentenceMeaning": "Besi adalah logam yang berguna."
         },
         {
           "id": "18-p1-2",
@@ -398,8 +576,11 @@
           "target": "瓶",
           "promptAfter": "はガラスでできている。",
           "answer": "びん",
-          "acceptAnswers": ["びん"],
-          "meaning": "botol"
+          "acceptAnswers": [
+            "びん"
+          ],
+          "meaning": "botol",
+          "sentenceMeaning": "Botol bir terbuat dari kaca."
         },
         {
           "id": "18-p1-3",
@@ -409,8 +590,11 @@
           "target": "鉛筆削り",
           "promptAfter": "に目をとめた。",
           "answer": "えんぴつけずり",
-          "acceptAnswers": ["えんぴつけずり"],
-          "meaning": "rautan pensil"
+          "acceptAnswers": [
+            "えんぴつけずり"
+          ],
+          "meaning": "rautan pensil",
+          "sentenceMeaning": "Pandangan tertuju pada rautan pensil tua di atas meja."
         },
         {
           "id": "18-p2-1",
@@ -420,8 +604,13 @@
           "target": "さびついている",
           "promptAfter": "。",
           "answer": "錆びついている",
-          "acceptAnswers": ["錆びついている", "錆び", "錆"],
-          "meaning": "berkarat"
+          "acceptAnswers": [
+            "錆びついている",
+            "錆び",
+            "錆"
+          ],
+          "meaning": "berkarat",
+          "sentenceMeaning": "Bagian logamnya sudah sangat berkarat."
         },
         {
           "id": "18-p2-2",
@@ -431,8 +620,11 @@
           "target": "いじ",
           "promptAfter": "するのはお金がかかる。",
           "answer": "維持",
-          "acceptAnswers": ["維持"],
-          "meaning": "pemeliharaan / perawatan"
+          "acceptAnswers": [
+            "維持"
+          ],
+          "meaning": "pemeliharaan / perawatan",
+          "sentenceMeaning": "Memelihara mobil membutuhkan biaya."
         },
         {
           "id": "18-p3-1",
@@ -441,8 +633,16 @@
           "promptBefore": "祖母は",
           "promptAfter": "のように90歳まで生きると言ってました。",
           "answer": "口癖",
-          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
-          "meaning": "kebiasaan bicara / ucapan favorit"
+          "wordBank": [
+            "口癖",
+            "捜し物",
+            "税金",
+            "咳払い",
+            "新潮",
+            "嫁"
+          ],
+          "meaning": "kebiasaan bicara / ucapan favorit",
+          "sentenceMeaning": "Nenek sering mengucapkan kebiasaan bicaranya bahwa beliau akan hidup sampai usia 90 tahun."
         },
         {
           "id": "18-p3-2",
@@ -451,8 +651,16 @@
           "promptBefore": "このひとは暗いところで何か",
           "promptAfter": "をしていた。",
           "answer": "捜し物",
-          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
-          "meaning": "mencari barang hilang"
+          "wordBank": [
+            "口癖",
+            "捜し物",
+            "税金",
+            "咳払い",
+            "新潮",
+            "嫁"
+          ],
+          "meaning": "mencari barang hilang",
+          "sentenceMeaning": "Orang ini sedang mencari sesuatu di tempat yang gelap."
         },
         {
           "id": "18-p3-3",
@@ -461,8 +669,16 @@
           "promptBefore": "",
           "promptAfter": "を支払いください。",
           "answer": "税金",
-          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
-          "meaning": "pajak"
+          "wordBank": [
+            "口癖",
+            "捜し物",
+            "税金",
+            "咳払い",
+            "新潮",
+            "嫁"
+          ],
+          "meaning": "pajak",
+          "sentenceMeaning": "Silakan bayar pajak."
         },
         {
           "id": "18-p3-4",
@@ -471,8 +687,16 @@
           "promptBefore": "彼女は話す前に",
           "promptAfter": "するくせがある。",
           "answer": "咳払い",
-          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
-          "meaning": "berdeham"
+          "wordBank": [
+            "口癖",
+            "捜し物",
+            "税金",
+            "咳払い",
+            "新潮",
+            "嫁"
+          ],
+          "meaning": "berdeham",
+          "sentenceMeaning": "Dia punya kebiasaan berdeham sebelum berbicara."
         },
         {
           "id": "18-p3-5",
@@ -481,8 +705,16 @@
           "promptBefore": "",
           "promptAfter": "文庫は日本で最も歴史のある文庫本レベルです。",
           "answer": "新潮",
-          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
-          "meaning": "Shinchō (penerbit Shincho Bunko)"
+          "wordBank": [
+            "口癖",
+            "捜し物",
+            "税金",
+            "咳払い",
+            "新潮",
+            "嫁"
+          ],
+          "meaning": "Shinchō (penerbit Shincho Bunko)",
+          "sentenceMeaning": "Shincho Bunko adalah lini buku saku paling bersejarah di Jepang."
         },
         {
           "id": "18-p3-6",
@@ -491,8 +723,16 @@
           "promptBefore": "夫には兄が二人います。つまり、私は三男の",
           "promptAfter": "です。",
           "answer": "嫁",
-          "wordBank": ["口癖", "捜し物", "税金", "咳払い", "新潮", "嫁"],
-          "meaning": "menantu perempuan / istri"
+          "wordBank": [
+            "口癖",
+            "捜し物",
+            "税金",
+            "咳払い",
+            "新潮",
+            "嫁"
+          ],
+          "meaning": "menantu perempuan / istri",
+          "sentenceMeaning": "Suami saya punya dua kakak laki-laki. Jadi, saya adalah istri anak ketiga."
         }
       ]
     },
@@ -510,8 +750,11 @@
           "target": "豊か",
           "promptAfter": "だ。",
           "answer": "ゆたか",
-          "acceptAnswers": ["ゆたか"],
-          "meaning": "kaya / melimpah"
+          "acceptAnswers": [
+            "ゆたか"
+          ],
+          "meaning": "kaya / melimpah",
+          "sentenceMeaning": "Dia kaya akan daya imajinasi."
         },
         {
           "id": "19-p1-2",
@@ -521,8 +764,12 @@
           "target": "唱えた",
           "promptAfter": "。",
           "answer": "となえた",
-          "acceptAnswers": ["となえた", "となえ"],
-          "meaning": "menyuarakan / mengajukan (keberatan)"
+          "acceptAnswers": [
+            "となえた",
+            "となえ"
+          ],
+          "meaning": "menyuarakan / mengajukan (keberatan)",
+          "sentenceMeaning": "Dia mengajukan keberatan terhadap keputusan itu."
         },
         {
           "id": "19-p1-3",
@@ -532,8 +779,11 @@
           "target": "独創力",
           "promptAfter": "はとても必要です。",
           "answer": "どくそうりょく",
-          "acceptAnswers": ["どくそうりょく"],
-          "meaning": "daya cipta / orisinalitas"
+          "acceptAnswers": [
+            "どくそうりょく"
+          ],
+          "meaning": "daya cipta / orisinalitas",
+          "sentenceMeaning": "Daya cipta (orisinalitas) miliknya sangat diperlukan."
         },
         {
           "id": "19-p1-4",
@@ -543,8 +793,11 @@
           "target": "翌日",
           "promptAfter": "は足が痛かった。",
           "answer": "よくじつ",
-          "acceptAnswers": ["よくじつ"],
-          "meaning": "keesokan harinya"
+          "acceptAnswers": [
+            "よくじつ"
+          ],
+          "meaning": "keesokan harinya",
+          "sentenceMeaning": "Keesokan harinya kaki terasa sakit."
         },
         {
           "id": "19-p2-1",
@@ -554,8 +807,11 @@
           "target": "たんじゅん",
           "promptAfter": "ではない。",
           "answer": "単純",
-          "acceptAnswers": ["単純"],
-          "meaning": "sederhana / simpel"
+          "acceptAnswers": [
+            "単純"
+          ],
+          "meaning": "sederhana / simpel",
+          "sentenceMeaning": "Masalah ini tidak sesederhana kelihatannya."
         },
         {
           "id": "19-p2-2",
@@ -565,8 +821,12 @@
           "target": "やしなう",
           "promptAfter": "ことは夫の責任だ。",
           "answer": "養う",
-          "acceptAnswers": ["養う", "養"],
-          "meaning": "menafkahi / memelihara"
+          "acceptAnswers": [
+            "養う",
+            "養"
+          ],
+          "meaning": "menafkahi / memelihara",
+          "sentenceMeaning": "Menafkahi istri adalah tanggung jawab suami."
         },
         {
           "id": "19-p2-3",
@@ -576,8 +836,11 @@
           "target": "かつやく",
           "promptAfter": "している。",
           "answer": "活躍",
-          "acceptAnswers": ["活躍"],
-          "meaning": "berperan aktif"
+          "acceptAnswers": [
+            "活躍"
+          ],
+          "meaning": "berperan aktif",
+          "sentenceMeaning": "Dia tetap berperan aktif meski berusia 65 tahun."
         },
         {
           "id": "19-p3-1",
@@ -586,8 +849,15 @@
           "promptBefore": "このメールで月間報告書を",
           "promptAfter": "しております。",
           "answer": "添付",
-          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
-          "meaning": "melampirkan (email)"
+          "wordBank": [
+            "添付",
+            "優秀",
+            "下積み",
+            "防ぐ",
+            "喜劇"
+          ],
+          "meaning": "melampirkan (email)",
+          "sentenceMeaning": "Melalui email ini saya melampirkan laporan bulanan."
         },
         {
           "id": "19-p3-2",
@@ -596,8 +866,15 @@
           "promptBefore": "彼は",
           "promptAfter": "成績で卒業した。",
           "answer": "優秀",
-          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
-          "meaning": "unggul / berprestasi"
+          "wordBank": [
+            "添付",
+            "優秀",
+            "下積み",
+            "防ぐ",
+            "喜劇"
+          ],
+          "meaning": "unggul / berprestasi",
+          "sentenceMeaning": "Dia lulus dengan prestasi yang unggul."
         },
         {
           "id": "19-p3-3",
@@ -606,8 +883,15 @@
           "promptBefore": "華やかな世界を支える",
           "promptAfter": "の人間の心の痛みを知っている。",
           "answer": "下積み",
-          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
-          "meaning": "bekerja di balik layar / posisi bawah"
+          "wordBank": [
+            "添付",
+            "優秀",
+            "下積み",
+            "防ぐ",
+            "喜劇"
+          ],
+          "meaning": "bekerja di balik layar / posisi bawah",
+          "sentenceMeaning": "Mengetahui kepedihan hati orang-orang di balik layar yang menopang dunia gemerlap."
         },
         {
           "id": "19-p3-4",
@@ -616,8 +900,15 @@
           "promptBefore": "塩は魚が腐るのを",
           "promptAfter": "。",
           "answer": "防ぐ",
-          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
-          "meaning": "mencegah"
+          "wordBank": [
+            "添付",
+            "優秀",
+            "下積み",
+            "防ぐ",
+            "喜劇"
+          ],
+          "meaning": "mencegah",
+          "sentenceMeaning": "Garam mencegah ikan membusuk."
         },
         {
           "id": "19-p3-5",
@@ -626,8 +917,15 @@
           "promptBefore": "あの",
           "promptAfter": "役者は大変かっこいい。",
           "answer": "喜劇",
-          "wordBank": ["添付", "優秀", "下積み", "防ぐ", "喜劇"],
-          "meaning": "komedi"
+          "wordBank": [
+            "添付",
+            "優秀",
+            "下積み",
+            "防ぐ",
+            "喜劇"
+          ],
+          "meaning": "komedi",
+          "sentenceMeaning": "Aktor komedi itu sangat keren."
         }
       ]
     },
@@ -645,8 +943,11 @@
           "target": "邦楽",
           "promptAfter": "に使われる楽器です。",
           "answer": "ほうがく",
-          "acceptAnswers": ["ほうがく"],
-          "meaning": "musik tradisional Jepang"
+          "acceptAnswers": [
+            "ほうがく"
+          ],
+          "meaning": "musik tradisional Jepang",
+          "sentenceMeaning": "Ini adalah alat musik yang digunakan dalam musik tradisional Jepang."
         },
         {
           "id": "20-p1-2",
@@ -656,8 +957,11 @@
           "target": "尺八",
           "promptAfter": "は日本の伝統的な楽器の一種です。",
           "answer": "しゃくはち",
-          "acceptAnswers": ["しゃくはち"],
-          "meaning": "shakuhachi (seruling bambu)"
+          "acceptAnswers": [
+            "しゃくはち"
+          ],
+          "meaning": "shakuhachi (seruling bambu)",
+          "sentenceMeaning": "Shakuhachi adalah salah satu jenis alat musik tradisional Jepang."
         },
         {
           "id": "20-p1-3",
@@ -667,8 +971,11 @@
           "target": "騒がしい",
           "promptAfter": "部屋で働いたものでした。",
           "answer": "さわがしい",
-          "acceptAnswers": ["さわがしい"],
-          "meaning": "berisik / gaduh"
+          "acceptAnswers": [
+            "さわがしい"
+          ],
+          "meaning": "berisik / gaduh",
+          "sentenceMeaning": "Dulu sering bekerja di ruangan yang berisik."
         },
         {
           "id": "20-p1-4",
@@ -678,8 +985,11 @@
           "target": "教授",
           "promptAfter": "は日本語を話してる。",
           "answer": "きょうじゅ",
-          "acceptAnswers": ["きょうじゅ"],
-          "meaning": "profesor"
+          "acceptAnswers": [
+            "きょうじゅ"
+          ],
+          "meaning": "profesor",
+          "sentenceMeaning": "Profesor sedang berbicara bahasa Jepang."
         },
         {
           "id": "20-p2-1",
@@ -689,8 +999,11 @@
           "target": "とくしゅ",
           "promptAfter": "の才能なき者は幸いです",
           "answer": "特殊",
-          "acceptAnswers": ["特殊"],
-          "meaning": "khusus / istimewa"
+          "acceptAnswers": [
+            "特殊"
+          ],
+          "meaning": "khusus / istimewa",
+          "sentenceMeaning": "Berbahagialah orang yang tidak memiliki bakat istimewa bawaan lahir."
         },
         {
           "id": "20-p2-2",
@@ -700,8 +1013,11 @@
           "target": "そうしゃ",
           "promptAfter": "です。",
           "answer": "奏者",
-          "acceptAnswers": ["奏者"],
-          "meaning": "pemain alat musik"
+          "acceptAnswers": [
+            "奏者"
+          ],
+          "meaning": "pemain alat musik",
+          "sentenceMeaning": "Christopher Yohmei Blasdel adalah pemain alat musik."
         },
         {
           "id": "20-p2-3",
@@ -711,8 +1027,11 @@
           "target": "どく",
           "promptAfter": "である。",
           "answer": "毒",
-          "acceptAnswers": ["毒"],
-          "meaning": "racun"
+          "acceptAnswers": [
+            "毒"
+          ],
+          "meaning": "racun",
+          "sentenceMeaning": "Obat ini pada dasarnya adalah racun."
         },
         {
           "id": "20-p2-4",
@@ -722,8 +1041,11 @@
           "target": "こきょう",
           "promptAfter": "の夢を見た。",
           "answer": "故郷",
-          "acceptAnswers": ["故郷"],
-          "meaning": "kampung halaman"
+          "acceptAnswers": [
+            "故郷"
+          ],
+          "meaning": "kampung halaman",
+          "sentenceMeaning": "Terkadang bermimpi tentang kampung halaman."
         },
         {
           "id": "20-p3-1",
@@ -732,8 +1054,15 @@
           "promptBefore": "いつものように",
           "promptAfter": "した。",
           "answer": "遅刻",
-          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
-          "meaning": "terlambat"
+          "wordBank": [
+            "遅刻",
+            "激しい",
+            "厄介",
+            "患者",
+            "録音"
+          ],
+          "meaning": "terlambat",
+          "sentenceMeaning": "Terlambat seperti biasanya."
         },
         {
           "id": "20-p3-2",
@@ -742,8 +1071,15 @@
           "promptBefore": "体に",
           "promptAfter": "痛みを覚えた。",
           "answer": "激しい",
-          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
-          "meaning": "hebat / dahsyat (rasa sakit)"
+          "wordBank": [
+            "遅刻",
+            "激しい",
+            "厄介",
+            "患者",
+            "録音"
+          ],
+          "meaning": "hebat / dahsyat (rasa sakit)",
+          "sentenceMeaning": "Merasakan rasa sakit yang hebat di tubuh."
         },
         {
           "id": "20-p3-3",
@@ -752,8 +1088,15 @@
           "promptBefore": "次から次へと",
           "promptAfter": "なことがある。",
           "answer": "厄介",
-          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
-          "meaning": "merepotkan"
+          "wordBank": [
+            "遅刻",
+            "激しい",
+            "厄介",
+            "患者",
+            "録音"
+          ],
+          "meaning": "merepotkan",
+          "sentenceMeaning": "Terjadi hal-hal yang merepotkan secara berturut-turut."
         },
         {
           "id": "20-p3-4",
@@ -762,8 +1105,15 @@
           "promptBefore": "",
           "promptAfter": "が確かに治るとは私は申しません。",
           "answer": "患者",
-          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
-          "meaning": "pasien"
+          "wordBank": [
+            "遅刻",
+            "激しい",
+            "厄介",
+            "患者",
+            "録音"
+          ],
+          "meaning": "pasien",
+          "sentenceMeaning": "Saya tidak mengatakan bahwa pasien pasti akan sembuh."
         },
         {
           "id": "20-p3-5",
@@ -772,8 +1122,15 @@
           "promptBefore": "この説明はテープに",
           "promptAfter": "した。",
           "answer": "録音",
-          "wordBank": ["遅刻", "激しい", "厄介", "患者", "録音"],
-          "meaning": "rekam suara"
+          "wordBank": [
+            "遅刻",
+            "激しい",
+            "厄介",
+            "患者",
+            "録音"
+          ],
+          "meaning": "rekam suara",
+          "sentenceMeaning": "Penjelasan ini direkam ke dalam kaset."
         }
       ]
     },
@@ -791,8 +1148,11 @@
           "target": "誇り",
           "promptAfter": "に思うとよく言った。",
           "answer": "ほこり",
-          "acceptAnswers": ["ほこり"],
-          "meaning": "kebanggaan"
+          "acceptAnswers": [
+            "ほこり"
+          ],
+          "meaning": "kebanggaan",
+          "sentenceMeaning": "Ibu sering berkata bahwa beliau bangga padaku."
         },
         {
           "id": "21-22-p1-2",
@@ -802,8 +1162,11 @@
           "target": "銘柄",
           "promptAfter": "は一番だと思う。",
           "answer": "めいがら",
-          "acceptAnswers": ["めいがら"],
-          "meaning": "merek / brand"
+          "acceptAnswers": [
+            "めいがら"
+          ],
+          "meaning": "merek / brand",
+          "sentenceMeaning": "Saya pikir merek ini yang terbaik."
         },
         {
           "id": "21-22-p1-3",
@@ -813,8 +1176,11 @@
           "target": "豊富",
           "promptAfter": "だ。",
           "answer": "ほうふ",
-          "acceptAnswers": ["ほうふ"],
-          "meaning": "melimpah / kaya (sumber daya)"
+          "acceptAnswers": [
+            "ほうふ"
+          ],
+          "meaning": "melimpah / kaya (sumber daya)",
+          "sentenceMeaning": "Arab kaya akan minyak bumi."
         },
         {
           "id": "21-22-p1-4",
@@ -824,8 +1190,12 @@
           "target": "著しく",
           "promptAfter": "進歩した。",
           "answer": "いちじるしく",
-          "acceptAnswers": ["いちじるしく", "いちじるしい"],
-          "meaning": "secara mencolok / signifikan"
+          "acceptAnswers": [
+            "いちじるしく",
+            "いちじるしい"
+          ],
+          "meaning": "secara mencolok / signifikan",
+          "sentenceMeaning": "Kemampuan bahasa Jepang akhir-akhir ini meningkat pesat."
         },
         {
           "id": "21-22-p1-5",
@@ -835,8 +1205,12 @@
           "target": "隔て",
           "promptAfter": "ている。",
           "answer": "へだて",
-          "acceptAnswers": ["へだて", "へだてて"],
-          "meaning": "memisahkan / membatasi"
+          "acceptAnswers": [
+            "へだて",
+            "へだてて"
+          ],
+          "meaning": "memisahkan / membatasi",
+          "sentenceMeaning": "Kota ini dipisahkan oleh sungai."
         },
         {
           "id": "21-22-p2-1",
@@ -846,8 +1220,11 @@
           "target": "はんだん",
           "promptAfter": "すべきではない。",
           "answer": "判断",
-          "acceptAnswers": ["判断"],
-          "meaning": "penilaian / menilai"
+          "acceptAnswers": [
+            "判断"
+          ],
+          "meaning": "penilaian / menilai",
+          "sentenceMeaning": "Tidak seharusnya menilai orang dari penampilan luarnya."
         },
         {
           "id": "21-22-p2-2",
@@ -857,8 +1234,12 @@
           "target": "なげいて",
           "promptAfter": "も無駄だ。",
           "answer": "嘆いて",
-          "acceptAnswers": ["嘆いて", "嘆"],
-          "meaning": "meratapi / mengeluh"
+          "acceptAnswers": [
+            "嘆いて",
+            "嘆"
+          ],
+          "meaning": "meratapi / mengeluh",
+          "sentenceMeaning": "Meratapi uang yang hilang pun percuma."
         },
         {
           "id": "21-22-p2-3",
@@ -868,8 +1249,11 @@
           "target": "しょうち",
           "promptAfter": "の上だ。",
           "answer": "承知",
-          "acceptAnswers": ["承知"],
-          "meaning": "mengetahui / mengerti"
+          "acceptAnswers": [
+            "承知"
+          ],
+          "meaning": "mengetahui / mengerti",
+          "sentenceMeaning": "Tentu saja hal seperti itu sudah saya ketahui."
         },
         {
           "id": "21-22-p2-4",
@@ -879,8 +1263,12 @@
           "target": "むだづかい",
           "promptAfter": "と思う。",
           "answer": "無駄遣い",
-          "acceptAnswers": ["無駄遣い", "無駄使い"],
-          "meaning": "pemborosan (waktu)"
+          "acceptAnswers": [
+            "無駄遣い",
+            "無駄使い"
+          ],
+          "meaning": "pemborosan (waktu)",
+          "sentenceMeaning": "Saya rasa menonton TV adalah pemborosan waktu."
         },
         {
           "id": "21-22-p3-1",
@@ -889,8 +1277,14 @@
           "promptBefore": "彼は",
           "promptAfter": "だが、幸せだ。",
           "answer": "貧乏",
-          "wordBank": ["貧乏", "縛ばり", "唱え", "鑑賞"],
-          "meaning": "miskin"
+          "wordBank": [
+            "貧乏",
+            "縛ばり",
+            "唱え",
+            "鑑賞"
+          ],
+          "meaning": "miskin",
+          "sentenceMeaning": "Dia miskin, tetapi bahagia."
         },
         {
           "id": "21-22-p3-2",
@@ -899,8 +1293,14 @@
           "promptBefore": "逃げられないように彼をきつく",
           "promptAfter": "ました。",
           "answer": "縛ばり",
-          "wordBank": ["貧乏", "縛ばり", "唱え", "鑑賞"],
-          "meaning": "mengikat"
+          "wordBank": [
+            "貧乏",
+            "縛ばり",
+            "唱え",
+            "鑑賞"
+          ],
+          "meaning": "mengikat",
+          "sentenceMeaning": "Mengikatnya dengan kuat agar tidak bisa melarikan diri."
         },
         {
           "id": "21-22-p3-3",
@@ -909,8 +1309,14 @@
           "promptBefore": "山田さんはその計画に反対を",
           "promptAfter": "ました。",
           "answer": "唱え",
-          "wordBank": ["貧乏", "縛ばり", "唱え", "鑑賞"],
-          "meaning": "menyuarakan (penolakan)"
+          "wordBank": [
+            "貧乏",
+            "縛ばり",
+            "唱え",
+            "鑑賞"
+          ],
+          "meaning": "menyuarakan (penolakan)",
+          "sentenceMeaning": "Yamada menyuarakan penolakan terhadap rencana itu."
         },
         {
           "id": "21-22-p3-4",
@@ -919,8 +1325,14 @@
           "promptBefore": "彼女は音楽を",
           "promptAfter": "できるようになりたいです。",
           "answer": "鑑賞",
-          "wordBank": ["貧乏", "縛ばり", "唱え", "鑑賞"],
-          "meaning": "mengapresiasi / menikmati (seni/musik)"
+          "wordBank": [
+            "貧乏",
+            "縛ばり",
+            "唱え",
+            "鑑賞"
+          ],
+          "meaning": "mengapresiasi / menikmati (seni/musik)",
+          "sentenceMeaning": "Dia ingin menjadi bisa mengapresiasi musik."
         }
       ]
     },
@@ -938,8 +1350,11 @@
           "target": "悲劇",
           "promptAfter": "」という有名な言葉がある。",
           "answer": "ひげき",
-          "acceptAnswers": ["ひげき"],
-          "meaning": "tragedi"
+          "acceptAnswers": [
+            "ひげき"
+          ],
+          "meaning": "tragedi",
+          "sentenceMeaning": "Ada istilah terkenal bernama Tragedi Kepemilikan Bersama."
         },
         {
           "id": "23-p1-2",
@@ -949,8 +1364,12 @@
           "target": "懲りる",
           "promptAfter": "だろう。",
           "answer": "こりる",
-          "acceptAnswers": ["こりる", "こり"],
-          "meaning": "kapok / jera"
+          "acceptAnswers": [
+            "こりる",
+            "こり"
+          ],
+          "meaning": "kapok / jera",
+          "sentenceMeaning": "Dengan ini dia pasti akan jera."
         },
         {
           "id": "23-p1-3",
@@ -960,8 +1379,11 @@
           "target": "農耕",
           "promptAfter": "を開始して１万年間いろいろな失敗してる。",
           "answer": "のうこう",
-          "acceptAnswers": ["のうこう"],
-          "meaning": "pertanian / bercocok tanam"
+          "acceptAnswers": [
+            "のうこう"
+          ],
+          "meaning": "pertanian / bercocok tanam",
+          "sentenceMeaning": "Manusia telah melakukan berbagai kesalahan selama 10.000 tahun sejak memulai pertanian."
         },
         {
           "id": "23-p1-4",
@@ -971,8 +1393,11 @@
           "target": "酸性雨",
           "promptAfter": "についての記事を読んだ。",
           "answer": "さんせいう",
-          "acceptAnswers": ["さんせいう"],
-          "meaning": "hujan asam"
+          "acceptAnswers": [
+            "さんせいう"
+          ],
+          "meaning": "hujan asam",
+          "sentenceMeaning": "Kemarin saya membaca artikel tentang hujan asam."
         },
         {
           "id": "23-p2-1",
@@ -982,8 +1407,12 @@
           "target": "りょうし",
           "promptAfter": "は釣り上げた魚の大きさをおおげさにいった。",
           "answer": "漁師",
-          "acceptAnswers": ["漁師", "猟師"],
-          "meaning": "nelayan"
+          "acceptAnswers": [
+            "漁師",
+            "猟師"
+          ],
+          "meaning": "nelayan",
+          "sentenceMeaning": "Nelayan itu melebih-lebihkan ukuran ikan yang dipancingnya."
         },
         {
           "id": "23-p2-2",
@@ -993,8 +1422,11 @@
           "target": "ぜつめつ",
           "promptAfter": "した。",
           "answer": "絶滅",
-          "acceptAnswers": ["絶滅"],
-          "meaning": "punah"
+          "acceptAnswers": [
+            "絶滅"
+          ],
+          "meaning": "punah",
+          "sentenceMeaning": "Hewan-hewan di hutan itu telah punah."
         },
         {
           "id": "23-p2-3",
@@ -1004,8 +1436,12 @@
           "target": "うばった",
           "promptAfter": "。",
           "answer": "奪った",
-          "acceptAnswers": ["奪った", "奪"],
-          "meaning": "merampas / merebut"
+          "acceptAnswers": [
+            "奪った",
+            "奪"
+          ],
+          "meaning": "merampas / merebut",
+          "sentenceMeaning": "Pria itu merampas dompet saya."
         },
         {
           "id": "23-p2-4",
@@ -1015,8 +1451,13 @@
           "target": "あらい",
           "promptAfter": "。",
           "answer": "荒い",
-          "acceptAnswers": ["荒い", "粗い", "荒"],
-          "meaning": "boros / kasar"
+          "acceptAnswers": [
+            "荒い",
+            "粗い",
+            "荒"
+          ],
+          "meaning": "boros / kasar",
+          "sentenceMeaning": "Dia boros dalam menggunakan uang."
         },
         {
           "id": "23-p3-1",
@@ -1025,8 +1466,15 @@
           "promptBefore": "共有地には",
           "promptAfter": "があって、誰でも羊を飼える。",
           "answer": "牧草",
-          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
-          "meaning": "rumput ternak / padang rumput"
+          "wordBank": [
+            "牧草",
+            "照",
+            "謎",
+            "建築",
+            "棲"
+          ],
+          "meaning": "rumput ternak / padang rumput",
+          "sentenceMeaning": "Di lahan bersama ada padang rumput, siapa saja boleh memelihara domba."
         },
         {
           "id": "23-p3-2",
@@ -1035,8 +1483,15 @@
           "promptBefore": "降っても",
           "promptAfter": "っても明日は出発します。",
           "answer": "照",
-          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
-          "meaning": "cerah / bersinar (照っても)"
+          "wordBank": [
+            "牧草",
+            "照",
+            "謎",
+            "建築",
+            "棲"
+          ],
+          "meaning": "cerah / bersinar (照っても)",
+          "sentenceMeaning": "Baik hujan maupun cerah, besok tetap berangkat."
         },
         {
           "id": "23-p3-3",
@@ -1045,8 +1500,15 @@
           "promptBefore": "この",
           "promptAfter": "の答えを考えつきますか。",
           "answer": "謎",
-          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
-          "meaning": "teka-teki / misteri"
+          "wordBank": [
+            "牧草",
+            "照",
+            "謎",
+            "建築",
+            "棲"
+          ],
+          "meaning": "teka-teki / misteri",
+          "sentenceMeaning": "Bisakah Anda memikirkan jawaban teka-teki ini?"
         },
         {
           "id": "23-p3-4",
@@ -1055,8 +1517,15 @@
           "promptBefore": "ローマは古代",
           "promptAfter": "で有名だ。",
           "answer": "建築",
-          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
-          "meaning": "arsitektur / bangunan"
+          "wordBank": [
+            "牧草",
+            "照",
+            "謎",
+            "建築",
+            "棲"
+          ],
+          "meaning": "arsitektur / bangunan",
+          "sentenceMeaning": "Roma terkenal dengan arsitektur kunonya."
         },
         {
           "id": "23-p3-5",
@@ -1065,8 +1534,15 @@
           "promptBefore": "バイソン（アメリカ野牛）は、広大な地域に",
           "promptAfter": "んでいた。",
           "answer": "棲",
-          "wordBank": ["牧草", "照", "謎", "建築", "棲"],
-          "meaning": "mendiami / tinggal (棲んでいた)"
+          "wordBank": [
+            "牧草",
+            "照",
+            "謎",
+            "建築",
+            "棲"
+          ],
+          "meaning": "mendiami / tinggal (棲んでいた)",
+          "sentenceMeaning": "Bison (banteng Amerika) mendiami wilayah yang luas."
         }
       ]
     },
@@ -1084,8 +1560,11 @@
           "target": "随筆",
           "promptAfter": "を書き始めます。",
           "answer": "ずいひつ",
-          "acceptAnswers": ["ずいひつ"],
-          "meaning": "esai"
+          "acceptAnswers": [
+            "ずいひつ"
+          ],
+          "meaning": "esai",
+          "sentenceMeaning": "Mulai menulis esai."
         },
         {
           "id": "24-p1-2",
@@ -1095,8 +1574,11 @@
           "target": "人跡絶えた",
           "promptAfter": "山岡に住みます。",
           "answer": "じんせきたえた",
-          "acceptAnswers": ["じんせきたえた"],
-          "meaning": "terpencil / tak terjamah manusia"
+          "acceptAnswers": [
+            "じんせきたえた"
+          ],
+          "meaning": "terpencil / tak terjamah manusia",
+          "sentenceMeaning": "Tinggal di pegunungan terpencil yang tak terjamah manusia."
         },
         {
           "id": "24-p1-3",
@@ -1106,8 +1588,11 @@
           "target": "就職",
           "promptAfter": "した。",
           "answer": "しゅうしょく",
-          "acceptAnswers": ["しゅうしょく"],
-          "meaning": "mulai bekerja / mendapat pekerjaan"
+          "acceptAnswers": [
+            "しゅうしょく"
+          ],
+          "meaning": "mulai bekerja / mendapat pekerjaan",
+          "sentenceMeaning": "Dia mulai bekerja di perusahaan perjalanan."
         },
         {
           "id": "24-p1-4",
@@ -1117,8 +1602,11 @@
           "target": "福島",
           "promptAfter": "に着いたんです。",
           "answer": "ふくしま",
-          "acceptAnswers": ["ふくしま"],
-          "meaning": "Fukushima"
+          "acceptAnswers": [
+            "ふくしま"
+          ],
+          "meaning": "Fukushima",
+          "sentenceMeaning": "Kemarin tiba di Fukushima."
         },
         {
           "id": "24-p1-5",
@@ -1128,8 +1616,12 @@
           "target": "構えて",
           "promptAfter": "いる。",
           "answer": "かまえて",
-          "acceptAnswers": ["かまえて", "かまえ"],
-          "meaning": "membuka / mendirikan (toko)"
+          "acceptAnswers": [
+            "かまえて",
+            "かまえ"
+          ],
+          "meaning": "membuka / mendirikan (toko)",
+          "sentenceMeaning": "Orang itu membuka toko di jalan utama."
         },
         {
           "id": "24-p2-1",
@@ -1139,8 +1631,11 @@
           "target": "かくとく",
           "promptAfter": "したら、どうするんですか。",
           "answer": "獲得",
-          "acceptAnswers": ["獲得"],
-          "meaning": "memperoleh / memenangkan"
+          "acceptAnswers": [
+            "獲得"
+          ],
+          "meaning": "memperoleh / memenangkan",
+          "sentenceMeaning": "Kalau memenangkan 1 juta yen, apa yang akan Anda lakukan?"
         },
         {
           "id": "24-p2-2",
@@ -1150,8 +1645,11 @@
           "target": "しょうげき",
           "promptAfter": "を受けた。",
           "answer": "衝撃",
-          "acceptAnswers": ["衝撃"],
-          "meaning": "kejutan / guncangan"
+          "acceptAnswers": [
+            "衝撃"
+          ],
+          "meaning": "kejutan / guncangan",
+          "sentenceMeaning": "Mendapat guncangan (kejutan) dari berita yang dilihat pagi ini."
         },
         {
           "id": "24-p2-3",
@@ -1161,8 +1659,11 @@
           "target": "ちんもく",
           "promptAfter": "が続いた。",
           "answer": "沈黙",
-          "acceptAnswers": ["沈黙"],
-          "meaning": "keheningan / diam"
+          "acceptAnswers": [
+            "沈黙"
+          ],
+          "meaning": "keheningan / diam",
+          "sentenceMeaning": "Setelah itu keheningan panjang berlanjut."
         },
         {
           "id": "24-p3-1",
@@ -1171,8 +1672,13 @@
           "promptBefore": "教会の",
           "promptAfter": "が鳴っている。",
           "answer": "鐘",
-          "wordBank": ["鐘", "網", "蝶"],
-          "meaning": "lonceng"
+          "wordBank": [
+            "鐘",
+            "網",
+            "蝶"
+          ],
+          "meaning": "lonceng",
+          "sentenceMeaning": "Lonceng gereja sedang berbunyi."
         },
         {
           "id": "24-p3-2",
@@ -1181,8 +1687,13 @@
           "promptBefore": "",
           "promptAfter": "にかかったものは何でも魚だ。",
           "answer": "網",
-          "wordBank": ["鐘", "網", "蝶"],
-          "meaning": "jaring / jala"
+          "wordBank": [
+            "鐘",
+            "網",
+            "蝶"
+          ],
+          "meaning": "jaring / jala",
+          "sentenceMeaning": "Apa pun yang tersangkut di jaring adalah ikan."
         },
         {
           "id": "24-p3-3",
@@ -1191,8 +1702,13 @@
           "promptBefore": "美しい",
           "promptAfter": "をつかまえた。",
           "answer": "蝶",
-          "wordBank": ["鐘", "網", "蝶"],
-          "meaning": "kupu-kupu"
+          "wordBank": [
+            "鐘",
+            "網",
+            "蝶"
+          ],
+          "meaning": "kupu-kupu",
+          "sentenceMeaning": "Menangkap kupu-kupu yang indah."
         }
       ]
     }
