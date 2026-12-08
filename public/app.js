@@ -1224,17 +1224,11 @@
         : `<span class="target-underline">${window.renderFullFurigana(q.target, state.showFurigana)}</span>`;
       const aHtml = window.renderFullFurigana(q.promptAfter, state.showFurigana);
       const ansHtml = window.renderFullFurigana(q.answer, state.showFurigana);
-      const hist = historyMap.get(q.id);
-      const userBadge = hist
-        ? `<span class="badge" style="margin-left:6px; background:${hist.isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${hist.isCorrect ? 'var(--success)' : 'var(--danger)'};">
-            ${hist.isCorrect ? '✓ Jawaban Anda Benar' : '✗ Jawaban Anda: ' + escapeHtml(hist.userAnswer || '(kosong)')}
-          </span>`
-        : '';
 
       return `
         <div style="padding:12px 14px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; background:var(--surface);">
           <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">
-            <strong>${idx + 1}. ${escapeHtml(q.section)}</strong>${userBadge}
+            <strong>${idx + 1}. ${escapeHtml(q.section)}</strong>
           </div>
           <div class="jp" style="font-size:19px; line-height:2.05; margin-bottom:6px;">
             ${bHtml}${tHtml}${aHtml}
